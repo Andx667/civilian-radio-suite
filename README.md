@@ -8,8 +8,8 @@
     <a href="https://github.com/Andx667/civilian-radio-suite/issues">
         <img src="https://img.shields.io/github/issues-raw/Andx667/civilian-radio-suite.svg?style=flat-square&label=Issues" alt="Civilian Radio Suite Issues">
     </a>
-    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=0">
-        <img src="https://img.shields.io/steam/downloads/0.svg?style=flat-square&label=Downloads" alt="Civilian Radio Suite Downloads">
+    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3850659974">
+        <img src="https://img.shields.io/steam/downloads/3850659974.svg?style=flat-square&label=Downloads" alt="Civilian Radio Suite Downloads">
     </a>
     <a href="https://github.com/Andx667/civilian-radio-suite/blob/main/LICENSE">
         <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="Civilian Radio Suite License">
@@ -26,7 +26,7 @@ __Civilian Radio Suite__ (CRS) adds civilian handheld radios to ACRE2: the Baofe
 The project is entirely __open-source__ and any contributions are welcome.
 
 Documentation: <https://andx667.github.io/civilian-radio-suite/>
-Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=0>
+Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3850659974>
 Discord: <https://discord.gg/ag4v6kxYAa>
 
 ## Features
