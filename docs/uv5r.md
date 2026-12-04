@@ -8,6 +8,9 @@ The UV-5R works like the ACRE2 radios: pick it up, select it with the ACRE2 radi
 
 In the radio window:
 
+![The UV-5R radio window with its controls](images/uv5r_controls.png#only-light)
+![The UV-5R radio window with its controls](images/uv5r_controls_dark.png#only-dark)
+
 | Control | Left click | Right click |
 | --- | --- | --- |
 | Knob on top | Volume up | Volume down |
