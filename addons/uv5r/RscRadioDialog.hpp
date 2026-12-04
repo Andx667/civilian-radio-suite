@@ -102,8 +102,8 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
             h = QUOTE(GUI_VOLUME_H * BOX_H);
         };
 
-        // The strip under the keypad, down to the radio's bottom edge (the battery's): puts the
-        // fullest spare battery in (common's onBattery)
+        // The strip under the keypad, down to the radio's bottom edge (the housing's, see
+        // build_models.py): puts the fullest spare battery in (common's onBattery)
         class BatteryButton: EGVAR(common,Knob) {
             idc = IDC_BATTERY;
             x = QUOTE(BOX_X + GUI_BATTERY_X * BOX_W);
