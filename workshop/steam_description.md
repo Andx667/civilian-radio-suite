@@ -23,9 +23,9 @@ How to use the radios and set up missions: [Documentation](https://andx667.githu
 
 # Credits
 
-Baofeng UV-5R model: [Handheld Portable Radio – Walkie Talkie](https://sketchfab.com/3d-models/handheld-portable-radio-walkie-talkie-282d16b8d5a84343953eb6d8d135722a) by Andrzej Borkowski, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+Baofeng UV-5R model: [Handheld Portable Radio – Walkie Talkie](https://sketchfab.com/3d-models/handheld-portable-radio-walkie-talkie-282d16b8d5a84343953eb6d8d135722a) by Andrzej Borkowski, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Modified: scaled, reduced in detail, split into parts.
 
-Yaesu VX-8 model: [Radio Yaesu VX-8](https://sketchfab.com/3d-models/radio-yaesu-vx-8-aff7fc139e114b96ab81834c1ad04670) by Origamix, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Yaesu VX-8 model: [Radio Yaesu VX-8](https://sketchfab.com/3d-models/radio-yaesu-vx-8-aff7fc139e114b96ab81834c1ad04670) by Origamix, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: scaled, reduced in detail, split into parts.
 
 # Source & Issues
 

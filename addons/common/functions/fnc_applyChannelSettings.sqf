@@ -37,11 +37,12 @@ if (isNil "_cache") then {
     [_radioId, "changedChannels", _cache] call acre_sys_data_fnc_setScratchData;
 };
 
-// [key, channel hash, copy]
-private _key = format ["%1:%2:%3", _index, _frequency, _tone];
-private _entry = _cache findIf {(_x select 0) == _key};
+// One entry per channel: [index, frequency and tone, channel hash, copy]. A new frequency or tone
+// replaces the channel's entry, so the cache never grows past the radio's channel count.
+private _key = [_frequency, _tone];
+private _entry = _cache findIf {(_x select 0) == _index};
 // The channel hashes are replaced when the radio is initialised again; don't reuse old copies
-if (_entry != -1 && {((_cache select _entry) select 1) isEqualTo _channel}) exitWith {(_cache select _entry) select 2};
+if (_entry != -1 && {((_cache select _entry) select 1) isEqualTo _key} && {((_cache select _entry) select 2) isEqualTo _channel}) exitWith {(_cache select _entry) select 3};
 
 private _copy = _channel call acre_main_fnc_fastHashCopy;
 if (_frequency > 0) then {
@@ -52,5 +53,5 @@ if (_tone >= 0) then {
     _copy setVariable ["CTCSSTx", _tone];
     _copy setVariable ["CTCSSRx", _tone];
 };
-_cache set [[count _cache, _entry] select (_entry != -1), [_key, _channel, _copy]];
+_cache set [[count _cache, _entry] select (_entry != -1), [_index, _key, _channel, _copy]];
 _copy
