@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-04
+
 ### Added
 
 * Main - Add the Baofeng UV-5R and Yaesu VX-8 as ACRE2 radios, with radio windows, menus, CTCSS, two bands, GPS (VX-8) and optional batteries by Andx
