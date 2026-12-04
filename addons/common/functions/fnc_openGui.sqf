@@ -34,12 +34,19 @@ GVAR(menuInput) = "";
 GVAR(menuMessage) = "";
 GVAR(lcdControls) = [];
 createDialog getText (_guiConfig >> "crs_dialog");
-// Keep the LCD current (reception, transmission, battery) while the dialog is open
-[{
-    if (isNull findDisplay IDD_RADIO) exitWith {[_this select 1] call CBA_fnc_removePerFrameHandler};
+// Keep the LCD current (reception, transmission, battery) while the dialog is open. Every radio
+// dialog has the same IDD, so a radio opened right after closing another would keep the old
+// handler alive next to the new one: remove it first.
+if (GVAR(lcdHandle) != -1) then {[GVAR(lcdHandle)] call CBA_fnc_removePerFrameHandler};
+GVAR(lcdHandle) = [{
+    if (isNull findDisplay IDD_RADIO) exitWith {
+        [_this select 1] call CBA_fnc_removePerFrameHandler;
+        GVAR(lcdHandle) = -1;
+    };
     [] call FUNC(renderGui);
 }, LCD_REFRESH_INTERVAL] call CBA_fnc_addPerFrameHandler;
-// Keep CBA keybinds (e.g. PTT) working while the dialog is open
+// Keep CBA keybinds (e.g. PTT) working while the dialog is open. Not public CBA API, but the way
+// ACRE2's own radios (e.g. sys_prc152 openGui) and ACE3's progress bar do it.
 (findDisplay IDD_RADIO) call (uiNamespace getVariable "CBA_events_fnc_initDisplayCurator");
 [_radioId, true] call acre_sys_radio_fnc_setRadioOpenState;
 true

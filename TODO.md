@@ -4,7 +4,7 @@
 
 - [x] Infrastructure copied from Russian Radio Suite (HEMTT, CI, docs, tools), renamed to `crs`
 - [ ] GitHub repo, Pages and Workshop item (when asked)
-- [ ] `img/` banner, icon and picture (`tools/promo/build_promo.py` once models exist)
+- [x] `img/` banner, icon and picture, Workshop preview and gallery (`tools/promo/build_promo.py`)
 
 ## 2. Assets
 

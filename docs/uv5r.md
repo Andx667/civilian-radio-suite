@@ -71,4 +71,4 @@ The receiver's values are those of ACRE2's BF-888S.
 
 ## Model
 
-Based on [Handheld portable radio (walkie-talkie)](https://sketchfab.com/3d-models/handheld-portable-radio-walkie-talkie-282d16b8d5a84343953eb6d8d135722a) by Andrzej Borkowski (abg_3d), licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): non-commercial use only.
+Based on [Handheld portable radio (walkie-talkie)](https://sketchfab.com/3d-models/handheld-portable-radio-walkie-talkie-282d16b8d5a84343953eb6d8d135722a) by Andrzej Borkowski (abg_3d), licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): non-commercial use only. Modified: scaled, reduced in detail, split into parts.
