@@ -72,6 +72,7 @@ createHashMapFromArray [
         [format ["%1 Hz", _tone toFixed 1], "OFF"] select (_tone == 0),
         format ["%1.%2", _typed select [0, 3], _typed select [3, 1]]
     ] select (GVAR(menuInput) != "")],
-    ["line2", format ["CH%1%2 CTCSS TX+RX", ["", "0"] select (_channel < 9), _channel + 1]],
+    // Channels are numbered 1-16 within their band (see menuBand)
+    ["line2", format ["%1 CH%2%3 TX+RX", BAND_NAMES select floor (_channel / CHANNEL_COUNT), ["", "0"] select (_channel % CHANNEL_COUNT < 9), _channel % CHANNEL_COUNT + 1]],
     ["hint", "0 = OFF  MENU = SET"]
 ]

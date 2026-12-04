@@ -12,3 +12,7 @@ rename "[Unreleased]" below to "[X.Y.Z] - YYYY-MM-DD" matching that
 version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
+
+### Added
+
+* Main - Add the Baofeng UV-5R and Yaesu VX-8 as ACRE2 radios, with radio windows, menus, CTCSS, two bands, GPS (VX-8) and optional batteries by Andx
