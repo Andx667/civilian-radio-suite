@@ -47,5 +47,5 @@
 
 ## 7. Release
 
-- [ ] Docs per radio, Workshop text, promo images
+- [x] Docs per radio with labelled control pictures, Workshop text, promo images
 - [ ] In-game tests: talking to the BF-888S on the upper band, band switch, batteries, GPS/LINK; local host, dedicated server and JIP
