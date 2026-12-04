@@ -1,0 +1,79 @@
+# Source assets
+
+Blender sources for the radios. These files are not packed into the mod; `tools/build_models.py` builds the P3Ds, PAAs and rvmats in `addons/<component>/data/` from them (see the script's docstring and M3TR Radio Suite's `assets/README.md`, whose pipeline this is).
+
+## Credits
+
+All models come from Sketchfab and must be credited wherever the mod is published.
+
+| Model | Original | Author | Licence |
+| --- | --- | --- | --- |
+| Baofeng UV-5R | [Handheld Portable Radio – Walkie Talkie](https://sketchfab.com/3d-models/handheld-portable-radio-walkie-talkie-282d16b8d5a84343953eb6d8d135722a) | Andrzej Borkowski (abg_3d) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| Yaesu VX-8 | [Radio Yaesu VX-8](https://sketchfab.com/3d-models/radio-yaesu-vx-8-aff7fc139e114b96ab81834c1ad04670) | Origamix | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+The UV-5R model is **non-commercial**: the mod may only be distributed for free.
+
+## Layout
+
+```text
+assets/
+  textures/   textures from the downloads, unchanged (glTF baseColor, metallicRoughness,
+              normal, emissive, specularf0), prefixed with the radio (uv5r_, vx8_)
+  entities/   one .blend per entity; materials link ../textures relatively, nothing is packed
+```
+
+Both folders are stored with Git LFS (`git lfs install` before cloning).
+
+## Conventions
+
+- Real-world scale in metres, object scale applied.
+- Origin at the bottom centre of the body, resting on Z = 0.
+- Front faces **+Y**, as in M3TR and Russian Radio Suite (to be confirmed on the first export: the Type 87 vehicle needed −Y).
+- Each entity file has one collection named `crs_<entity>`, holding an empty `crs_<entity>` that all parts are parented to.
+- Materials have backface culling on, so Blender's viewport shows faces the way Arma draws them.
+
+## Entities
+
+| File | What it is | Parts | Faces | Size W×D×H (m) |
+| --- | --- | --- | --- | --- |
+| `uv5r.blend` | Baofeng UV-5R with battery and antenna | 49 | 16,760 | 0.065 × 0.040 × 0.248 (body 0.058 × 0.034 × 0.111) |
+| `vx8.blend` | Yaesu VX-8(R) with stub antenna | 17 | 10,726 | 0.061 × 0.030 × 0.142 (body 0.058 × 0.024 × 0.095) |
+| `vx8_battery.blend` | stand-in VX-8 battery pack | 4 | 116 | 0.056 × 0.011 × 0.066 |
+
+Both were imported through MCP for Blender's Sketchfab integration (glTF), turned so the front faces +Y, and scaled so the body matches the real radio's published size: UV-5R 58 × 110 × 32 mm (factor 0.826 on the import), VX-8 60 × 95 mm (factor 0.475). The downloads' proportions matched those figures within a few millimetres. FBX hierarchies and empties were removed; the meshes are unchanged.
+
+### Baofeng UV-5R
+
+The download's labels read "TELEXOM" and "VX-6R" (a made-up brand); it is modelled on the UV-5R. One material, `uv5r` (baseColor, metallicRoughness, normal, emissive, 4096²). Parts, renamed from the download's Polish names:
+
+| Part | Download | What it is |
+| --- | --- | --- |
+| `body` | `core` | housing and speaker grille |
+| `battery`, `battery_contacts` | `bateria`, `plytki` | removable battery pack and its contacts |
+| `display`, `display_frame` | `szybka`, `obudowaSzybki` | LCD glass (the window's display region) and its frame |
+| `keypad_01` … `keypad_16` | `przycisk1` … `przycisk16` | keypad, rows from the top, left to right: MENU ▲ ▼ EXIT / 1 2 3 ★ / 4 5 6 0 / 7 8 9 # |
+| `key_vfo_mr`, `key_ab`, `key_band`, `key_reset` | `vForKey`, `abKey`, `bandKey`, `reset` | front keys and the small key under VFO/MR |
+| `key_front_frame` | `przyciskPrzodObudowa` | surround of the VFO/MR key |
+| `key_ptt`, `key_call`, `key_monitor`, `side_key_frame` | `PTTbutton`, `callButton`, `nizejPTTbutton`, `lewePrzyciskiObudowa` | side keys (PTT, CALL above it, MONI below) and their frame |
+| `knob_base`, `knob_middle`, `knob_top` | `regulDol`, `regulSrodek`, `regulGora` | the volume/power knob (the UV-5R has no channel knob) |
+| `antenna_whip`, `antenna_base`, `antenna_socket`, `antenna_connector` | `antena`, `antenaObudowaDol`, `wejscieAnteny`, `konektor` | antenna and its socket |
+| `flashlight_lens`, `flashlight_ring` | `lampka`, `obreczLampki` | flashlight on top |
+| `grip_left`, `grip_right`, `charge_port`, `charge_port_cover`, `lanyard_loop`, `rear_pin`, `screw_1` … `screw_4` | `obicieL`, `obicieR`, `ladowanieObudowa`, `ladowanieZamkniecie`, `zawieszka`, `tylCylinder`, `sruba` | the rest of the housing |
+
+### Yaesu VX-8
+
+The download shows three copies of the radio (31,810 faces in all); the upright one with its antenna is kept. It was turned 11.8° about the vertical axis (fitted to the LCD glass's plane) and is now square to +Y; its body is 58 × 24 × 95 mm. Its labels read "FM TRANSCEIVER VX-8" with a 144/430 MHz display, the original VX-8R, and the antenna is a Diamond SRH805S stub. Materials `vx8_radio` (baseColor, metallicRoughness, normal, emissive, specularf0, 4096²) and `vx8_glass` (display and LED glass, 1024²). The parts keep the download's names (`_low_Radio_0` / `_low_Glass_0` dropped, lower case):
+
+| Part | What it is |
+| --- | --- |
+| `radio_base` | housing with the battery (not a separate part), keys' surround and grille |
+| `protection` | rubber bottom protector |
+| `glass_screen`, `screen_small` | LCD glass (the window's display region), LED window |
+| `button_front_4` | keypad (BAND … 0, 20 keys in 30 loose parts) |
+| `button_front`, `button_front_2`, `button_front_2_part`, `button_front_3` | ▲ ▼ MENU, power key, keys left of the display |
+| `button_left`, `button_right`, `button_rear` | side keys (PTT etc.), right-side jack cover, rear parts |
+| `top_cover`, `sticks` | top: jack covers and antenna socket; knob shafts |
+| `knob_dial`, `knob_volume` | the DIAL knob (large, right; the download's `top_cover_2`) and the VOL knob (behind the antenna, cut out of `top_cover`), turned by the radio window |
+| `antenna` | SRH805S stub |
+
+`vx8_battery.blend` is a plain stand-in for the FNB-101LI battery (56 × 10 × 66 mm, unverified; materials `vx8_battery` and `vx8_battery_contacts`, plain colours), for the battery item: the download's battery isn't a separate part.

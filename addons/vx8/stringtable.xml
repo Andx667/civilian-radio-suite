@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="crs">
+    <Package name="vx8">
+        <Key ID="STR_crs_vx8_Battery_DescriptionShort">
+            <English>Battery for the Yaesu VX-8</English>
+            <German>Akku für das Yaesu VX-8</German>
+        </Key>
+        <Key ID="STR_crs_vx8_Battery_DisplayName">
+            <English>VX-8 Battery</English>
+            <German>VX-8-Akku</German>
+        </Key>
+        <Key ID="STR_crs_vx8_DescriptionShort">
+            <English>Dual-band handheld radio with GPS</English>
+            <German>Dualband-Handfunkgerät mit GPS</German>
+        </Key>
+        <Key ID="STR_crs_vx8_DisplayName">
+            <English>Yaesu VX-8</English>
+            <German>Yaesu VX-8</German>
+        </Key>
+    </Package>
+</Project>

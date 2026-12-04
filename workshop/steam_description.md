@@ -1,0 +1,38 @@
+# Civilian Radio Suite
+
+**Civilian Radio Suite** (CRS) adds civilian handheld radios to ACRE2: the Baofeng UV-5R and the Yaesu VX-8. They work with ACRE2's own radios, with radio windows and menus like M3TR Radio Suite's.
+
+# Requirements
+
+- [CBA_A3](https://github.com/CBATeam/CBA_A3)
+- [ACRE2](https://github.com/IDI-Systems/acre2)
+- Optional: [ACE3](https://github.com/acemod/ACE3), for swapping batteries through the interaction menu
+
+# Features
+
+- Baofeng UV-5R and Yaesu VX-8 handhelds as ACRE2 radios, with radio windows like the real radios': turning knobs, clickable keys and a working display
+- Two bands, switched in the radio's menu: the upper band works with ACRE2's Baofeng BF-888S out of the box, the lower band is the suite's own net
+- Radio menus: channel select, band, frequency and CTCSS tone per channel, headset or loudspeaker, battery and link status
+- GPS built into the VX-8; its LINK page shows the grid of the station last heard, like the real radio's APRS position reports
+- Optional batteries that drain while the radio is on, swapped in the radio window or with ACE3
+- Inventory items and placeable items for Eden and Zeus
+
+How to use the radios and set up missions: [Documentation](https://andx667.github.io/civilian-radio-suite/)
+
+*The preview and gallery images are renders of the mod's model, not in-game footage.*
+
+# Credits
+
+Baofeng UV-5R model: [Handheld Portable Radio – Walkie Talkie](https://sketchfab.com/3d-models/handheld-portable-radio-walkie-talkie-282d16b8d5a84343953eb6d8d135722a) by Andrzej Borkowski, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+Yaesu VX-8 model: [Radio Yaesu VX-8](https://sketchfab.com/3d-models/radio-yaesu-vx-8-aff7fc139e114b96ab81834c1ad04670) by Origamix, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+# Source & Issues
+
+Fully open-source. Bug reports, feature requests, and contributions are all welcome.
+
+[GitHub Repository](https://github.com/Andx667/civilian-radio-suite)
+[Report an Issue](https://github.com/Andx667/civilian-radio-suite/issues)
+[Discord](https://discord.gg/ag4v6kxYAa)
+
+Licensed under the [GNU General Public License v3.0](https://github.com/Andx667/civilian-radio-suite/blob/main/LICENSE).

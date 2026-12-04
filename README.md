@@ -1,0 +1,55 @@
+# Civilian Radio Suite
+
+<p align="center">
+    <img src="./img/banner.jpg" alt="Civilian Radio Suite">
+</p>
+
+<p align="center">
+    <a href="https://github.com/Andx667/civilian-radio-suite/issues">
+        <img src="https://img.shields.io/github/issues-raw/Andx667/civilian-radio-suite.svg?style=flat-square&label=Issues" alt="Civilian Radio Suite Issues">
+    </a>
+    <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=0">
+        <img src="https://img.shields.io/steam/downloads/0.svg?style=flat-square&label=Downloads" alt="Civilian Radio Suite Downloads">
+    </a>
+    <a href="https://github.com/Andx667/civilian-radio-suite/blob/main/LICENSE">
+        <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="Civilian Radio Suite License">
+    </a>
+    <br>
+    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/civilian-radio-suite/check.yml?style=flat-square&label=Check" alt="Check">
+    <img src="https://img.shields.io/github/actions/workflow/status/Andx667/civilian-radio-suite/validate.yml?style=flat-square&label=Validate" alt="Validate">
+</p>
+
+__Requires__ [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACRE2](https://github.com/IDI-Systems/acre2). [ACE3](https://github.com/acemod/ACE3) is optional: it adds swapping batteries through the interaction menu.
+
+__Civilian Radio Suite__ (CRS) adds civilian handheld radios to ACRE2: the Baofeng UV-5R and the Yaesu VX-8. They work with ACRE2's own radios, with radio windows and menus like M3TR Radio Suite's.
+
+The project is entirely __open-source__ and any contributions are welcome.
+
+Documentation: <https://andx667.github.io/civilian-radio-suite/>
+Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=0>
+Discord: <https://discord.gg/ag4v6kxYAa>
+
+## Features
+
+- Baofeng UV-5R and Yaesu VX-8 handhelds as ACRE2 radios, with radio windows like the real radios': turning knobs, clickable keys and a working display
+- Two bands, switched in the radio's menu: the upper band works with ACRE2's Baofeng BF-888S out of the box, the lower band is the suite's own net
+- Radio menus: channel select, band, frequency and CTCSS tone per channel, headset or loudspeaker, battery and link status
+- GPS built into the VX-8; its LINK page shows the grid of the station last heard, like the real radio's APRS position reports
+- Optional batteries that drain while the radio is on, swapped in the radio window or with ACE3
+- Inventory items and placeable items for Eden and Zeus
+
+The suite is in development; see [TODO.md](./TODO.md).
+
+## Contributing
+
+For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRIBUTING.md). The models are built from the Blender sources in `assets/` with `tools/build_models.py`, the promo images with `tools/promo/build_promo.py` (see [assets/README.md](./assets/README.md)).
+
+## Credits
+
+- Baofeng UV-5R: [Handheld Portable Radio – Walkie Talkie](https://sketchfab.com/3d-models/handheld-portable-radio-walkie-talkie-282d16b8d5a84343953eb6d8d135722a) by Andrzej Borkowski, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+- Yaesu VX-8: [Radio Yaesu VX-8](https://sketchfab.com/3d-models/radio-yaesu-vx-8-aff7fc139e114b96ab81834c1ad04670) by Origamix, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- The shared radio code is based on [M3TR Radio Suite](https://github.com/Andx667/m3tr-radio-suite), the model pipeline on [Russian Radio Suite](https://github.com/Andx667/russian-radio-suite)
+
+## License
+
+Civilian Radio Suite is licensed under the [GNU General Public License v3.0](./LICENSE), like ACRE2. The models and textures are based on assets licensed CC BY 4.0 and CC BY-NC 4.0, see [Credits](#credits); because of the latter the mod may only be distributed non-commercially.

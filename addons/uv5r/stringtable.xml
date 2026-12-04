@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="crs">
+    <Package name="uv5r">
+        <Key ID="STR_crs_uv5r_Battery_DescriptionShort">
+            <English>Battery for the Baofeng UV-5R</English>
+            <German>Akku für das Baofeng UV-5R</German>
+        </Key>
+        <Key ID="STR_crs_uv5r_Battery_DisplayName">
+            <English>UV-5R Battery</English>
+            <German>UV-5R-Akku</German>
+        </Key>
+        <Key ID="STR_crs_uv5r_DescriptionShort">
+            <English>Dual-band handheld radio</English>
+            <German>Dualband-Handfunkgerät</German>
+        </Key>
+        <Key ID="STR_crs_uv5r_DisplayName">
+            <English>Baofeng UV-5R</English>
+            <German>Baofeng UV-5R</German>
+        </Key>
+    </Package>
+</Project>
