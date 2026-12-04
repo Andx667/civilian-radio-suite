@@ -189,6 +189,12 @@ def assemble():
             obj.data = obj.data.copy()
             obj.data.transform(matrix)
             obj.matrix_world.identity()
+            # Only the active UV map: the UV-5R download has eight per part, and Arma warns about
+            # every UV set past the second ("Unsupported UVSet") whenever the model loads
+            if obj.data.uv_layers.active:
+                active_uv = obj.data.uv_layers.active.name
+                for name in [layer.name for layer in obj.data.uv_layers if layer.name != active_uv]:
+                    obj.data.uv_layers.remove(obj.data.uv_layers[name])
             for region, prefixes in job.get("gui_regions", {}).items():
                 if obj.name.startswith(tuple(prefixes)):
                     region_points.setdefault(region, []).extend(v.co.copy() for v in obj.data.vertices)
