@@ -77,3 +77,7 @@ The download shows three copies of the radio (31,810 faces in all); the upright 
 | `antenna` | SRH805S stub |
 
 `vx8_battery.blend` is a plain stand-in for the FNB-101LI battery (56 × 10 × 66 mm, unverified; materials `vx8_battery` and `vx8_battery_contacts`, plain colours), for the battery item: the download's battery isn't a separate part.
+
+## Docs pictures
+
+`python tools/build_docs_pictures.py [radio ...]` draws the labelled radio windows for the docs into `docs/images/<radio>_controls.png` and `<radio>_controls_dark.png` (transparent, in the colours of the docs' light and dark theme; the pages show one each with `#only-light` / `#only-dark`): the window picture with its knob pictures and the LCD's home screen in Arma's `LCD14` font (unpacked from the game's `uifonts_f_data.pbo`; set `ARMA3` to the game folder), with a blue heading, a short text and a line to each control. The lines' ends come from the generated `gui_layout.hpp`; the labels and where their lines turn are set by hand in the script's `RADIOS`. Re-run it after the `gui` step of `build_models.py`. Copied from M3TR Radio Suite.

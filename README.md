@@ -42,7 +42,7 @@ The suite is in development; see [TODO.md](./TODO.md).
 
 ## Contributing
 
-For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRIBUTING.md). The models are built from the Blender sources in `assets/` with `tools/build_models.py`, the promo images with `tools/promo/build_promo.py` (see [assets/README.md](./assets/README.md)).
+For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRIBUTING.md). The models are built from the Blender sources in `assets/` with `tools/build_models.py`, the promo images with `tools/promo/build_promo.py`, the labelled pictures in the docs with `tools/build_docs_pictures.py` (see [assets/README.md](./assets/README.md)).
 
 ## Credits
 

@@ -8,6 +8,9 @@ The VX-8 works like the ACRE2 radios: pick it up, select it with the ACRE2 radio
 
 In the radio window:
 
+![The VX-8 radio window with its controls](images/vx8_controls.png#only-light)
+![The VX-8 radio window with its controls](images/vx8_controls_dark.png#only-dark)
+
 | Control | Left click | Right click |
 | --- | --- | --- |
 | Large knob on top (DIAL) | Next channel of the band | Previous channel |
