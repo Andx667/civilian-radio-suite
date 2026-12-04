@@ -4,7 +4,7 @@ Arma 3 mod built on CBA and ACRE2 (ACE optional), packaged with HEMTT. It runs i
 
 - **Prefix**: `crs` (globals `crs_<component>_*`, classnames `crs_*`)
 - **ACRE2 radio classnames** start with `ACRE_CRS_` (e.g. `ACRE_CRS_UV5R`): ACRE2 only recognises inventory radios whose classname starts with `ACRE`. Everything else keeps `crs_`.
-- **Docs**: `docs/` (MkDocs, published to <https://andx667.github.io/civilian-radio-suite/>); real-radio specs in `docs/research.md`, open work in `TODO.md`
+- **Docs**: `docs/` (MkDocs, published to <https://andx667.github.io/civilian-radio-suite/>); real-radio specs in `docs/research.md`, open work in GitHub issues
 - **Hard dependencies**: CBA_A3, ACRE2
 - **Scope**: civilian handheld radios on ACRE2 with M3TR Radio Suite's feature set (radio window, menus, CTCSS, batteries, GPS), adapted to what each real radio can do. Values follow the real radio (`docs/research.md`) unless a gameplay reason is written down there.
 - **Assets**: Sketchfab models, each credited wherever the mod is published (see `assets/README.md`):

@@ -38,7 +38,7 @@ Discord: <https://discord.gg/ag4v6kxYAa>
 - Optional batteries that drain while the radio is on, swapped in the radio window or with ACE3
 - Inventory items and placeable items for Eden and Zeus
 
-The suite is in development; see [TODO.md](./TODO.md).
+Report bugs and ideas in the [issues](https://github.com/Andx667/civilian-radio-suite/issues).
 
 ## Contributing
 
