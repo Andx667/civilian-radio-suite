@@ -151,9 +151,10 @@ MODELS = {
                             ["7", "8", "9", "hash"]],
                 "key_band": [["band"]],
             },
-            # The display object is the LCD region; the battery's region gives the button's width
-            # and bottom edge
-            "buttons": {"display": ["display"], "battery": ["battery"]},
+            # The display object is the LCD region. The housing's region gives the battery button's
+            # width and bottom edge: the battery is on the back and, seen from the front, ends above
+            # the radio's bottom edge, which left the button a thin strip through the last key row.
+            "buttons": {"display": ["display"], "battery": ["body"]},
             # The baked reading's large digits survive the closing: fill the LCD with its background
             "display_fill": True,
         },
@@ -499,6 +500,12 @@ def lcd_window(image, region):
     grey = np.asarray(image.crop(box).convert("L"), float)
     light = grey > (np.percentile(grey, 10) + np.percentile(grey, 90)) / 2
     ys = np.nonzero(light.mean(axis=1) > 0.5)[0]
+    # Leave out thin runs of light rows: a highlight on the bezel's edge (the UV-5R's, above the
+    # LCD) is light too and would stretch the window over the dark bezel in between. Runs at least
+    # a quarter of the longest stay, so an LCD whose shading splits it into bands stays whole.
+    runs = np.split(ys, np.nonzero(np.diff(ys) > 1)[0] + 1)
+    longest = max(len(run) for run in runs)
+    ys = np.concatenate([run for run in runs if len(run) >= longest / 4])
     xs = np.nonzero(light[ys[0]:ys[-1] + 1].mean(axis=0) > 0.5)[0]
     return [float(round((box[0] + xs[0]) / image.width, 4)), float(round((box[1] + ys[0]) / image.height, 4)),
             float(round((xs[-1] + 1 - xs[0]) / image.width, 4)), float(round((ys[-1] + 1 - ys[0]) / image.height, 4))]

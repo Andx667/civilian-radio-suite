@@ -46,8 +46,8 @@ For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRI
 
 ## Credits
 
-- Baofeng UV-5R: [Handheld Portable Radio – Walkie Talkie](https://sketchfab.com/3d-models/handheld-portable-radio-walkie-talkie-282d16b8d5a84343953eb6d8d135722a) by Andrzej Borkowski, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
-- Yaesu VX-8: [Radio Yaesu VX-8](https://sketchfab.com/3d-models/radio-yaesu-vx-8-aff7fc139e114b96ab81834c1ad04670) by Origamix, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- Baofeng UV-5R: [Handheld Portable Radio – Walkie Talkie](https://sketchfab.com/3d-models/handheld-portable-radio-walkie-talkie-282d16b8d5a84343953eb6d8d135722a) by Andrzej Borkowski, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); modified: scaled, reduced in detail, split into parts
+- Yaesu VX-8: [Radio Yaesu VX-8](https://sketchfab.com/3d-models/radio-yaesu-vx-8-aff7fc139e114b96ab81834c1ad04670) by Origamix, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); modified: scaled, reduced in detail, split into parts
 - The shared radio code is based on [M3TR Radio Suite](https://github.com/Andx667/m3tr-radio-suite), the model pipeline on [Russian Radio Suite](https://github.com/Andx667/russian-radio-suite)
 
 ## License

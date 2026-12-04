@@ -21,6 +21,7 @@ if (hasInterface) then {
     GVAR(batteryAnimating) = false;
     GVAR(bootScreen) = false;
     GVAR(lcdControls) = [];
+    GVAR(lcdHandle) = -1;
     // Radio menu pages, see fnc_menuHome; the order is the order of the pages on the radio
     // and the radio's own list leaves out pages it has no use for (openGui: GPS without a GPS)
     GVAR(allMenuPages) = ["home", "channel", "band", "frequency", "tone", "audio", "battery", "gps", "link"];
