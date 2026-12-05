@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-05
+
 ### Fixed
 
 * UV-5R, VX-8 - Fix a script error and a dropped transmission when two radios reach a receiver at exactly the same signal strength (#9) by Andx
