@@ -25,6 +25,7 @@ __Civilian Radio Suite__ (CRS) adds civilian handheld radios to ACRE2: the Baofe
 
 The project is entirely __open-source__ and any contributions are welcome.
 
+Website: <https://radio.andx.eu>
 Documentation: <https://andx667.github.io/civilian-radio-suite/>
 Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3850659974>
 Discord: <https://discord.gg/ag4v6kxYAa>
