@@ -11,7 +11,7 @@ Arma 3 mod built on CBA and ACRE2 (ACE optional), packaged with HEMTT. It runs i
   - Yaesu VX-8: "Radio Yaesu VX-8" by Origamix, CC BY 4.0
   - Baofeng UV-5R: "Handheld Portable Radio – Walkie Talkie" by Andrzej Borkowski (abg_3d), **CC BY-NC 4.0**: the mod must stay non-commercial (free Workshop release only, nothing paid or donation-gated)
   In-game names use the real radio names (Baofeng UV-5R, Yaesu VX-8), like ACRE2 (Baofeng BF-888S). Promo images: `tools/promo/build_promo.py`.
-- **Origin**: infrastructure and model pipeline copied from Russian Radio Suite; `addons/common` is to be copied from M3TR Radio Suite's `m3trs_common`, renamed and cut to these radios. The mods don't depend on each other.
+- **Origin**: infrastructure and model pipeline copied from Russian Radio Suite; `addons/common` is a copy of M3TR Radio Suite's `m3trs_common`, renamed and cut to these radios. The mods don't depend on each other.
 
 ## Guiding principles
 
@@ -65,7 +65,7 @@ Follow the ACE3 coding guidelines: <https://ace3.acemod.org/wiki/development/cod
 - Macros (`GVAR`, `QGVAR`, `EGVAR`, `FUNC`, `EFUNC`, `QPATHTOF`) instead of hardcoded prefixed strings.
 - Every function has the ACE header (`Author`, description, `Arguments`, `Return Value`, `Example`, `Public`).
 - Typed `params` with defaults; `private` for every local; 4 spaces, no tabs.
-- User-facing text only via `stringtable.xml`.
+- User-facing text only via `stringtable.xml`. Exception: the radio's display texts (`CHANNEL`, `FREQUENCY`, page titles) copy the real radio's display and stay untranslated.
 - Guard clauses with `exitWith` — inside `if/then` it only exits that block.
 - CBA log macros instead of `diag_log`; no RPT spam in normal operation.
 
