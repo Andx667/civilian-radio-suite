@@ -26,6 +26,7 @@ if (hasInterface) then {
     // and the radio's own list leaves out pages it has no use for (openGui: GPS without a GPS)
     GVAR(allMenuPages) = ["home", "channel", "band", "frequency", "tone", "audio", "battery", "gps", "link"];
     GVAR(menuOrder) = GVAR(allMenuPages);
+    GVAR(menuDigits) = true;
     GVAR(menuPages) = createHashMapFromArray [
         ["home", FUNC(menuHome)],
         ["channel", FUNC(menuChannel)],
