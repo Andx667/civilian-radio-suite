@@ -10,6 +10,7 @@ All models come from Sketchfab and must be credited wherever the mod is publishe
 | --- | --- | --- | --- |
 | Baofeng UV-5R | [Handheld Portable Radio – Walkie Talkie](https://sketchfab.com/3d-models/handheld-portable-radio-walkie-talkie-282d16b8d5a84343953eb6d8d135722a) | Andrzej Borkowski (abg_3d) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | Yaesu VX-8 | [Radio Yaesu VX-8](https://sketchfab.com/3d-models/radio-yaesu-vx-8-aff7fc139e114b96ab81834c1ad04670) | Origamix | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Motorola DP4601e | [Walkie Talkie Radio Motorola DP4601e 3D model](https://sketchfab.com/3d-models/walkie-talkie-radio-motorola-dp4601e-3d-model-978afc922f974987bda03bed9e24cdc6) | Chernix | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 The UV-5R model is **non-commercial**: the mod may only be distributed for free.
 
@@ -18,7 +19,7 @@ The UV-5R model is **non-commercial**: the mod may only be distributed for free.
 ```text
 assets/
   textures/   textures from the downloads, unchanged (glTF baseColor, metallicRoughness,
-              normal, emissive, specularf0), prefixed with the radio (uv5r_, vx8_)
+              normal, emissive, specularf0), prefixed with the radio (uv5r_, vx8_, dp4601e_)
   entities/   one .blend per entity; materials link ../textures relatively, nothing is packed
 ```
 
@@ -38,6 +39,7 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | --- | --- | --- | --- | --- |
 | `uv5r.blend` | Baofeng UV-5R with battery and antenna | 49 | 16,760 | 0.065 × 0.040 × 0.248 (body 0.058 × 0.034 × 0.111) |
 | `vx8.blend` | Yaesu VX-8(R) with stub antenna | 17 | 10,726 | 0.061 × 0.030 × 0.142 (body 0.058 × 0.024 × 0.095) |
+| `dp4601e.blend` | Motorola DP4601e with battery, belt clip and antenna (source only, no radio yet) | 23 | 18,436 | 0.068 × 0.038 × 0.226 (body 0.061 × 0.027 × 0.130) |
 | `vx8_battery.blend` | stand-in VX-8 battery pack | 4 | 116 | 0.056 × 0.011 × 0.066 |
 
 Both were imported through MCP for Blender's Sketchfab integration (glTF), turned so the front faces +Y, and scaled so the body matches the real radio's published size: UV-5R 58 × 110 × 32 mm (factor 0.826 on the import), VX-8 60 × 95 mm (factor 0.475). The downloads' proportions matched those figures within a few millimetres. FBX hierarchies and empties were removed; the meshes are unchanged.
@@ -77,6 +79,24 @@ The download shows three copies of the radio (31,810 faces in all); the upright 
 | `antenna` | SRH805S stub |
 
 `vx8_battery.blend` is a plain stand-in for the FNB-101LI battery (56 × 10 × 66 mm, unverified; materials `vx8_battery` and `vx8_battery_contacts`, plain colours), for the battery item: the download's battery isn't a separate part.
+
+### Motorola DP4601e
+
+Not used by any addon yet. Imported the same way (glTF through MCP for Blender), turned 180° so the front faces +Y, and scaled so the body is 130 mm tall, the height Motorola gives (130 × 55 × 36 mm, [DP4000e series page](https://www.motorolasolutions.com/en_xu/products/mototrbo/dp4000e-series.html)). Depth matches (36 mm without the belt clip); the housing comes out about 61 mm wide, 68 mm across the PTT and the accessory connector cover, so check the width against the real radio before building. The download's labels carry no brand; the display text ("Ch 3 / Team 1 / Contact / Zone") is painted into the texture.
+
+The download is one merged mesh (Sketchfab's material merger) of 299 loose pieces; they were grouped into named parts by position. One material, `dp4601e` (baseColor, metallicRoughness, normal, 2048²; the page's AO and height maps aren't in the glTF download). Control names follow the user guide's "Radio Controls" chapter (DP4600/DP4601e limited keypad user guide, 68012007023-FP):
+
+| Part | What it is |
+| --- | --- |
+| `body`, `front_cover`, `top_cover` | housing with the bottom details, front shell, top plate |
+| `speaker_grille`, `display`, `display_frame` | grille, LCD glass (the window's display region) and its frame |
+| `key_p1`, `key_p2`, `key_menu_ok`, `key_back`, `key_nav` | front keys: P1 top left, P2 top right, Menu/OK bottom left, Back/Home bottom right, 4-way navigation between them |
+| `knob_channel`, `knob_volume` | channel selector (outer) and on/off/volume (next to the antenna), each its own part for turning |
+| `key_emergency` | emergency button between the volume knob and the antenna |
+| `key_side_1`, `key_ptt`, `key_side_2`, `key_side_3`, `side_key_frame` | left side, top to bottom, and their surround |
+| `accessory_cover` | universal connector cover on the right side, with its screw |
+| `battery`, `belt_clip` | battery pack (rear half) and the clip on it |
+| `antenna` | whip antenna |
 
 ## Docs pictures
 
