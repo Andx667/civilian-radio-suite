@@ -39,7 +39,7 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | --- | --- | --- | --- | --- |
 | `uv5r.blend` | Baofeng UV-5R with battery and antenna | 49 | 16,760 | 0.065 × 0.040 × 0.248 (body 0.058 × 0.034 × 0.111) |
 | `vx8.blend` | Yaesu VX-8(R) with stub antenna | 17 | 10,726 | 0.061 × 0.030 × 0.142 (body 0.058 × 0.024 × 0.095) |
-| `dp4601e.blend` | Motorola DP4601e with battery, belt clip and antenna (source only, no radio yet) | 23 | 18,436 | 0.068 × 0.038 × 0.226 (body 0.061 × 0.027 × 0.130) |
+| `dp4601e.blend` | Motorola DP4601e with battery, belt clip and antenna | 23 | 18,436 | 0.068 × 0.038 × 0.226 (body 0.061 × 0.027 × 0.130) |
 | `vx8_battery.blend` | stand-in VX-8 battery pack | 4 | 116 | 0.056 × 0.011 × 0.066 |
 
 Both were imported through MCP for Blender's Sketchfab integration (glTF), turned so the front faces +Y, and scaled so the body matches the real radio's published size: UV-5R 58 × 110 × 32 mm (factor 0.826 on the import), VX-8 60 × 95 mm (factor 0.475). The downloads' proportions matched those figures within a few millimetres. FBX hierarchies and empties were removed; the meshes are unchanged.
@@ -82,7 +82,7 @@ The download shows three copies of the radio (31,810 faces in all); the upright 
 
 ### Motorola DP4601e
 
-Not used by any addon yet. Imported the same way (glTF through MCP for Blender), turned 180° so the front faces +Y, and scaled so the body is 130 mm tall, the height Motorola gives (130 × 55 × 36 mm, [DP4000e series page](https://www.motorolasolutions.com/en_xu/products/mototrbo/dp4000e-series.html)). Depth matches (36 mm without the belt clip); the housing comes out about 61 mm wide, 68 mm across the PTT and the accessory connector cover, so check the width against the real radio before building. The download's labels carry no brand; the display text ("Ch 3 / Team 1 / Contact / Zone") is painted into the texture.
+For the `dp4601e` addon. Imported the same way (glTF through MCP for Blender), turned 180° so the front faces +Y, and scaled so the body is 130 mm tall, the height Motorola gives (130 × 55 × 36 mm, [DP4000e series page](https://www.motorolasolutions.com/en_xu/products/mototrbo/dp4000e-series.html)). Depth matches (36 mm without the belt clip); the housing comes out about 61 mm wide, 68 mm across the PTT and the accessory connector cover, so check the width against the real radio before building. The download's labels carry no brand; the display text ("Ch 3 / Team 1 / Contact / Zone") is painted into the texture.
 
 The download is one merged mesh (Sketchfab's material merger) of 299 loose pieces; they were grouped into named parts by position. One material, `dp4601e` (baseColor, metallicRoughness, normal, 2048²; the page's AO and height maps aren't in the glTF download). Control names follow the user guide's "Radio Controls" chapter (DP4600/DP4601e limited keypad user guide, 68012007023-FP):
 

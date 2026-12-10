@@ -1,6 +1,6 @@
 # crs_common
 
-The ACRE2 radio implementation shared by all CRS radios (Baofeng UV-5R, Yaesu VX-8). A radio addon only adds its config, model and radio window picture. Copied from M3TR Radio Suite's `m3trs_common` and cut down: no vehicle racks, radio station, swappable or ground spike antennas, or replaced items; added the two bands.
+The ACRE2 radio implementation shared by all CRS radios (Baofeng UV-5R, Yaesu VX-8, Motorola DP4601e). A radio addon only adds its config, model and radio window picture. Copied from M3TR Radio Suite's `m3trs_common` and cut down: no vehicle racks, radio station, swappable or ground spike antennas, or replaced items; added the two bands.
 
 ## How it works
 
@@ -82,7 +82,7 @@ A battery button (`IDC_BATTERY`) calls `fnc_onBattery`; the dialog's `crs_batter
 
 ### GPS
 
-- A radio's GPS has a fix if it has one (`crs_gpsBuiltIn = 1`, the VX-8: the real VX-8R takes the FGPS-2 add-on, treated as fitted). `fnc_getGpsPosition` returns the radio object's position ASL then (its carrier, or the radio on the ground), `[]` otherwise.
+- A radio's GPS has a fix if it has one (`crs_gpsBuiltIn = 1`, the VX-8 and the DP4601e: the real VX-8R takes the FGPS-2 add-on, treated as fitted). `fnc_getGpsPosition` returns the radio object's position ASL then (its carrier, or the radio on the ground), `[]` otherwise.
 - Its own position goes out with its transmissions: a receiving radio with a GPS shows the grid of the station last heard on LINK, like the VX-8's APRS position reports.
 
 ### ACRE2 internals used

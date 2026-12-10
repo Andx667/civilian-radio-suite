@@ -1,6 +1,6 @@
 # Civilian Radio Suite
 
-**Civilian Radio Suite** (CRS) adds civilian handheld radios to ACRE2: the Baofeng UV-5R and the Yaesu VX-8. They work with ACRE2's own radios, with radio windows and menus like M3TR Radio Suite's.
+**Civilian Radio Suite** (CRS) adds civilian handheld radios to ACRE2: the Baofeng UV-5R, the Yaesu VX-8 and the Motorola DP4601e. They work with ACRE2's own radios, with radio windows and menus like M3TR Radio Suite's.
 
 # Requirements
 
@@ -10,10 +10,10 @@
 
 # Features
 
-- Baofeng UV-5R and Yaesu VX-8 handhelds as ACRE2 radios, with radio windows like the real radios': turning knobs, clickable keys and a working display
+- Baofeng UV-5R, Yaesu VX-8 and Motorola DP4601e handhelds as ACRE2 radios, with radio windows like the real radios': turning knobs, clickable keys and a working display
 - Two bands, switched in the radio's menu: the upper band works with ACRE2's Baofeng BF-888S out of the box, the lower band is the suite's own net
 - Radio menus: channel select, band, frequency and CTCSS tone per channel, headset or loudspeaker, battery and link status
-- GPS built into the VX-8; its LINK page shows the grid of the station last heard, like the real radio's APRS position reports
+- GPS built into the VX-8 and the DP4601e; their LINK page shows the grid of the station last heard, like the VX-8's APRS position reports
 - Optional batteries that drain while the radio is on, swapped in the radio window or with ACE3
 - Inventory items and placeable items for Eden and Zeus
 
@@ -26,6 +26,8 @@ How to use the radios and set up missions: [Documentation](https://andx667.githu
 Baofeng UV-5R model: [Handheld Portable Radio – Walkie Talkie](https://sketchfab.com/3d-models/handheld-portable-radio-walkie-talkie-282d16b8d5a84343953eb6d8d135722a) by Andrzej Borkowski, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Modified: scaled, reduced in detail, split into parts.
 
 Yaesu VX-8 model: [Radio Yaesu VX-8](https://sketchfab.com/3d-models/radio-yaesu-vx-8-aff7fc139e114b96ab81834c1ad04670) by Origamix, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: scaled, reduced in detail, split into parts.
+
+Motorola DP4601e model: [Walkie Talkie Radio Motorola DP4601e 3D model](https://sketchfab.com/3d-models/walkie-talkie-radio-motorola-dp4601e-3d-model-978afc922f974987bda03bed9e24cdc6) by Chernix, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: scaled, reduced in detail, split into parts.
 
 # Source & Issues
 

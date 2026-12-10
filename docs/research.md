@@ -30,6 +30,23 @@ The model is the original VX-8R (labels "FM TRANSCEIVER VX-8", display 144/430 M
 | Size | 60 × 95 × 24 mm (without knobs and antenna) | *unverified* | model scaled to 95 mm high: 58 × 95 × 24 mm (it measured 34 mm deep while turned 11.8°, see assets/README.md) |
 | Other | submersible (IPX7), Bluetooth headset (R/DR) | *unverified* | not planned |
 
+## Motorola DP4601e
+
+The limited keypad (LKP) model of the MOTOTRBO DP4000e series. Sources: the [DP4000e datasheet](https://www.motorolasolutions.com/content/dam/msi/docs/EA_Collaterals/ENGLISH/MOTOTRBO/Portables/dp4000e_datasheet_eng.pdf) (07-23) and the DP4600/DP4601e limited keypad user guide (68012007023-FP, February 2021), *Radio Controls*.
+
+| Item | Real value | Source | Used |
+| --- | --- | --- | --- |
+| Bands (TX) | separate models: VHF 136–174 MHz, 300 MHz 300–360 MHz, UHF 403–527 MHz | datasheet | 136–174 and 400–527 MHz in one radio (see *Decisions*) |
+| Transmit power | VHF 5 W, UHF 4 W high; 1 W low | datasheet | 5 W |
+| Modes | analogue FM and digital DMR (Tier II/III) | datasheet | analogue only |
+| Channels | 1000, in zones; channel selector knob with 16 positions | datasheet, user guide | 16 per band, one per knob position |
+| Receiver | analogue sensitivity 0.16 µV (12 dB SINAD) | datasheet | BF-888S values (see *Decisions*) |
+| GNSS | GPS and GLONASS, built in on the DP4601e (not the DP4600e) | datasheet | GPS page |
+| Battery | IMPRES Li-ion 2100 mAh: 15.0 h analogue VHF, 14.5 h UHF (5/5/90 at high power); NiMH 1400 mAh to Li-ion 3000 mAh options | datasheet | 18 h while silent, ×5 while transmitting: 15 h at 5/5/90 |
+| Controls | channel selector knob (outer), on/off/volume knob (next to the antenna), emergency button, side button 1 above the PTT, side buttons 2 and 3 below; front: P1, P2, MENU/OK, BACK/HOME, four-way pad; colour screen | user guide | both knobs and the front keys |
+| Size, weight | 130 × 55 × 36 mm, 330 g with the 2100 mAh battery | datasheet | model scaled to 130 mm high |
+| Other | Bluetooth, Wi-Fi, man down, AES-256, IP68 | datasheet | not planned |
+
 ## ACRE2 reference: Baofeng BF-888S
 
 From ACRE2's source (`addons/sys_bf888s`): 400–470 MHz, 5 W, 16 channels, receiver `sinadRating` −119, `sensitivityMin` −116, `sensitivityMax` −50, 22 cm UHF SMA antenna. Default preset: 400.00–400.15 MHz (0.01 MHz steps), CTCSS 69.3 Hz; presets `default2`… continue at 400.16 MHz.
@@ -39,5 +56,9 @@ From ACRE2's source (`addons/sys_bf888s`): 400–470 MHz, 5 W, 16 channels, rece
 - **Two bands as a menu switch** (user decision): each radio has a lower band, the suite's own net, and an upper band equal to the BF-888S's channels and tone, so both talk to the BF-888S out of the box.
 - **VX-8 upper band reaches 400 MHz** (gameplay, confirmed): the real VX-8 transmits only from 430 MHz, below the BF-888S's 400 MHz channels; the upper band is widened so the VX-8 joins the same net.
 - **VX-8 GPS built in** (gameplay): the model's VX-8R needs the FGPS-2 add-on for GPS; the suite treats it as fitted instead of adding an accessory without a model.
+- **DP4601e has both bands** (gameplay): the real radio comes as a VHF or a UHF model; the suite's radios all have two bands, so this one has both, and its UHF band reaches down to 400 MHz (the real one starts at 403 MHz) for the BF-888S channels. One transmit power, 5 W.
+- **DP4601e receiver** (gameplay): its datasheet sensitivity (0.16 µV, about −123 dBm) would give it more range than ACRE2's own handhelds; it keeps the BF-888S's values like the other CRS radios.
+- **DP4601e menu without typing**: it has no number keys, so CHAN, FREQ and TONE only show their value. The real radio's channels are programmed with a computer too; missions change them through the preset.
+- **DP4601e P1 and P2**: the real buttons are programmable; P1 switches the band (standing in for zones) and P2 opens the LINK page.
 - **UV-5R model labels**: the download reads "TELEXOM VX-6R" (a made-up brand); the in-game name is still Baofeng UV-5R.
 - **Name**: "Baofeng UV-5R" for the walkie-talkie model, which is modelled on it, like ACRE2's "Baofeng BF-888S".
