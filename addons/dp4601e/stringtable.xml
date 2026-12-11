@@ -2,8 +2,8 @@
 <Project name="crs">
     <Package name="dp4601e">
         <Key ID="STR_crs_dp4601e_Battery_DescriptionShort">
-            <English>Battery for the Motorola DP4601e</English>
-            <German>Akku für das Motorola DP4601e</German>
+            <English>Battery for the DP4601e</English>
+            <German>Akku für das DP4601e</German>
         </Key>
         <Key ID="STR_crs_dp4601e_Battery_DisplayName">
             <English>DP4601e Battery</English>
@@ -14,8 +14,8 @@
             <German>Professionelles Handfunkgerät mit GPS</German>
         </Key>
         <Key ID="STR_crs_dp4601e_DisplayName">
-            <English>Motorola DP4601e</English>
-            <German>Motorola DP4601e</German>
+            <English>DP4601e</English>
+            <German>DP4601e</German>
         </Key>
     </Package>
 </Project>

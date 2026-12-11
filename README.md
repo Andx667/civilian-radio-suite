@@ -21,7 +21,7 @@
 
 __Requires__ [CBA_A3](https://github.com/CBATeam/CBA_A3) and [ACRE2](https://github.com/IDI-Systems/acre2). [ACE3](https://github.com/acemod/ACE3) is optional: it adds swapping batteries through the interaction menu.
 
-__Civilian Radio Suite__ (CRS) adds civilian handheld radios to ACRE2: the Baofeng UV-5R, the Yaesu VX-8 and the Motorola DP4601e. They work with ACRE2's own radios, with radio windows and menus like M3TR Radio Suite's.
+__Civilian Radio Suite__ (CRS) adds civilian handheld radios to ACRE2: the Baofeng UV-5R, the Yaesu VX-8 and the DP4601e. They work with ACRE2's own radios, with radio windows and menus like M3TR Radio Suite's.
 
 The project is entirely __open-source__ and any contributions are welcome.
 
@@ -32,7 +32,7 @@ Discord: <https://discord.gg/ag4v6kxYAa>
 
 ## Features
 
-- Baofeng UV-5R, Yaesu VX-8 and Motorola DP4601e handhelds as ACRE2 radios, with radio windows like the real radios': turning knobs, clickable keys and a working display
+- Baofeng UV-5R, Yaesu VX-8 and DP4601e handhelds as ACRE2 radios, with radio windows like the real radios': turning knobs, clickable keys and a working display
 - Two bands, switched in the radio's menu: the upper band works with ACRE2's Baofeng BF-888S out of the box, the lower band is the suite's own net
 - Radio menus: channel select, band, frequency and CTCSS tone per channel, headset or loudspeaker, battery and link status
 - GPS built into the VX-8 and the DP4601e; their LINK page shows the grid of the station last heard, like the VX-8's APRS position reports
@@ -49,7 +49,7 @@ For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRI
 
 - Baofeng UV-5R: [Handheld Portable Radio – Walkie Talkie](https://sketchfab.com/3d-models/handheld-portable-radio-walkie-talkie-282d16b8d5a84343953eb6d8d135722a) by Andrzej Borkowski, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); modified: scaled, reduced in detail, split into parts
 - Yaesu VX-8: [Radio Yaesu VX-8](https://sketchfab.com/3d-models/radio-yaesu-vx-8-aff7fc139e114b96ab81834c1ad04670) by Origamix, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); modified: scaled, reduced in detail, split into parts
-- Motorola DP4601e: [Walkie Talkie Radio Motorola DP4601e 3D model](https://sketchfab.com/3d-models/walkie-talkie-radio-motorola-dp4601e-3d-model-978afc922f974987bda03bed9e24cdc6) by Chernix, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); modified: scaled, reduced in detail, split into parts
+- DP4601e: [Walkie Talkie Radio Motorola DP4601e 3D model](https://sketchfab.com/3d-models/walkie-talkie-radio-motorola-dp4601e-3d-model-978afc922f974987bda03bed9e24cdc6) by Chernix, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); modified: scaled, reduced in detail, split into parts
 - The shared radio code is based on [M3TR Radio Suite](https://github.com/Andx667/m3tr-radio-suite), the model pipeline on [Russian Radio Suite](https://github.com/Andx667/russian-radio-suite)
 
 ## License

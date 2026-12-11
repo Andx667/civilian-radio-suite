@@ -15,7 +15,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ### Added
 
-* DP4601e - Add the Motorola DP4601e as an ACRE2 radio, with a radio window, channel and volume knobs, GPS and a battery (#13) by Andx
+* DP4601e - Add the DP4601e as an ACRE2 radio, with a radio window, channel and volume knobs, GPS and a battery (#13) by Andx
 
 ## [1.0.1] - 2026-12-05
 

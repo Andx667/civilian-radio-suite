@@ -1,6 +1,6 @@
 # crs_dp4601e
 
-The Motorola DP4601e, the limited keypad model of the MOTOTRBO DP4000e series, with its colour screen and GNSS. Real values and their sources are in `docs/research.md`.
+The DP4601e, the limited keypad model of the MOTOTRBO DP4000e series, with its colour screen and GNSS. Real values and their sources are in `docs/research.md`.
 
 ## How it works
 
