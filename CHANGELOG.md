@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-11
+
 ### Added
 
 * DP4601e - Add the DP4601e as an ACRE2 radio, with a radio window, channel and volume knobs, GPS and a battery (#13) by Andx
