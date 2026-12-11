@@ -9,6 +9,7 @@ Each radio comes with a full battery. With batteries enabled, the battery drains
 |---|---|---|---|
 | UV-5R Battery | `crs_uv5r_battery` | Baofeng UV-5R | 12 hours |
 | VX-8 Battery | `crs_vx8_battery` | Yaesu VX-8 | 8 hours |
+| DP4601e Battery | `crs_dp4601e_battery` | DP4601e | 18 hours |
 
 Each radio only takes its own battery.
 
@@ -21,6 +22,7 @@ Each radio only takes its own battery.
 | Batteries | off | Turns batteries on. Changing it needs a mission restart. |
 | Baofeng UV-5R battery life (hours) | 12 | How long a full battery lasts in a radio that is switched on and only receiving. |
 | Yaesu VX-8 battery life (hours) | 8 | The same for the VX-8. |
+| DP4601e battery life (hours) | 18 | The same for the DP4601e. |
 
 The defaults are about the real radios'. Most missions are shorter: lower the battery life to make batteries matter.
 

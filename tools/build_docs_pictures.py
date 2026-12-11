@@ -80,6 +80,25 @@ RADIOS = {
             ["right", "battery_button", "Battery", "Puts in your fullest spare battery", "battery_button"],
         ],
     },
+    "dp4601e": {
+        "addon": "dp4601e",
+        "dialog": "RscRadioDialog.hpp",
+        # SCREEN_H_FACTOR and the Screen panel's colour in the dialog
+        "screen": (1.26, (209, 214, 219)),
+        "values": {"rxtx": "RX", "band": "VHF", "squelch": "OFF", "power": "5W", "batteryBars": 4, "channel2": "01",
+                   "frequency": "145.000", "channelName": "ALPHA"},
+        "labels": [
+            ["left", "channel", "Channel knob", "Left click next, right click\nprevious channel", "channel"],
+            ["right", "volume", "On/off/volume", "Left click up, right click down;\nall the way down switches off", "volume"],
+            ["left", "display", "Display", "Home screen and menu pages", "display", [-0.1, 0]],
+            ["left", "key:p1", "P1", "Switch between VHF and UHF", "key:p1"],
+            ["left", "key:menu_ok", "MENU/OK", "Open the menu; switch an option", "key:menu_ok"],
+            ["right", "key:p2", "P2", "Open the LINK page", "key:p2"],
+            ["right", "key:back", "BACK/HOME", "Back to the home screen", "key:back"],
+            ["right", 0.8, "Four-way pad", "▲ ▼ channel (home), all four\nturn the menu pages", "key:down"],
+            ["left", "battery_button", "Battery", "Puts in your fullest spare battery", "battery_button"],
+        ],
+    },
 }
 
 
@@ -193,6 +212,12 @@ def window_picture(name, spec, font, tmp):
         layer = to_png(path, os.path.join(tmp, frame + ".png")).resize((round(w * size[0]), round(h * size[1])), Image.LANCZOS)
         canvas.alpha_composite(layer, (round(x * size[0]), round(y * size[1])))
     window = canvas.crop((0, 0) + size)
+    if "screen" in spec:
+        # The dialog's screen panel, taller than the display region (the DP4601e's softkey bar)
+        factor, color = spec["screen"]
+        x, y, w, h = region["display"]
+        region["display"] = [x, y, w, h * factor]
+        ImageDraw.Draw(window).rectangle([x * size[0], y * size[1], (x + w) * size[0], (y + h * factor) * size[1]], fill=color)
     draw_lcd(window, font, os.path.join(addon, spec["dialog"]), region["display"], spec["values"])
     canvas = window
     # The battery button: the strip under the keypad, down to the battery's bottom edge (as in the dialogs)

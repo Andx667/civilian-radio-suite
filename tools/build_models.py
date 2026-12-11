@@ -43,6 +43,7 @@ TEXTURE_SETS = {
     "crs_vx8": ("vx8", "vx8_Radio"),
     "crs_vx8_battery": ("vx8", "#(argb,8,8,3)color(0.02,0.02,0.02,1,CO)"),
     "crs_vx8_contacts": ("vx8", "#(argb,8,8,3)color(0.8,0.6,0.2,1,CO)"),
+    "crs_dp4601e": ("dp4601e", "dp4601e"),
 }
 # Textures are at most this size (the 4096 sources would make the mod much bigger for detail
 # nobody sees on a radio)
@@ -116,6 +117,9 @@ UV5R_PARTS = [["uv5r", [0, 0, 0], 0]]
 # display region is the LCD glass's).
 VX8_OBJECTS = ("radio_base", "protection", "button_", "knob_", "top_cover", "sticks", "antenna")
 VX8_GUI_OBJECTS = (*VX8_OBJECTS, "glass_screen", "screen_small")
+
+# DP4601e: one part, decimated as a whole like the UV-5R (23 objects, many of them small keys)
+DP4601E_PARTS = [["dp4601e", [0, 0, 0], 0]]
 
 MODELS = {
     "uv5r": {
@@ -201,6 +205,58 @@ MODELS = {
         "parts": [["vx8_battery", [0, 0, 0], [90, 0, 0]]],
         "recenter": True,
         "icon_view": [0.3, 0.4, 1],
+    },
+    "dp4601e": {
+        "component": "dp4601e",
+        "materials": {"dp4601e": "crs_dp4601e"},
+        # 330 g with the standard 2100 mAh battery
+        "mass": 0.33,
+        "parts": DP4601E_PARTS,
+        "cylinders": ["antenna"],
+        # About 6k faces in LOD 1 (the source has 18.4k); the whip stays round down to LOD 2
+        "lods": [[1, 0.33], [2, 0.15], [4, 0.05], [8, 0.02]],
+        "cylinder_ratio": 0.15,
+        "hull": [[[-0.0346, -0.0207, 0.0], [0.0336, 0.0169, 0.1317]]],
+        "antenna": [[-0.0225, -0.0107, 0.1278], [-0.0095, 0.0023, 0.2263]],
+        "icon_view": [-0.6, 1, 2.2],
+        "gui": {
+            "parts": DP4601E_PARTS,
+            # From the front and a little above, so the two knobs on top show
+            "view": [0, 1, 0.35],
+            # Channel selector (outer, 16 positions with a stop) and on/off/volume (next to the
+            # antenna, all the way down is off: crs_volumeIsPower)
+            "knobs": {
+                "channel": {"objects": ["knob_channel"], "angles": [-20 * i for i in range(16)]},
+                "volume": {"objects": ["knob_volume"], "angles": VOLUME_ANGLES},
+                # The whip as an overlay that runs out of the top of the window, like the UV-5R's
+                "antenna_overlay": {"objects": ["antenna"], "offsets": [[0, 0, 0]], "hidden": True,
+                                    "frame": False, "clip": True},
+            },
+            # The limited keypad: P1 and P2, MENU/OK and BACK/HOME, the four-way pad between them.
+            # The side buttons and the emergency button have no use here.
+            "keys": {
+                "key_p1": [["p1"]],
+                "key_p2": [["p2"]],
+                "key_menu_ok": [["menu_ok"]],
+                "key_back": [["back"]],
+                "key_nav": "dpad",
+            },
+            # The LCD glass is the display region; the housing gives the battery button's width and
+            # bottom edge (the battery is on the back)
+            "buttons": {"display": ["display"], "battery": ["body"]},
+            # The baked reading ("Ch 3 / Team 1") survives the closing
+            "display_fill": True,
+        },
+    },
+    # The battery with the belt clip on it, a separate part of the model
+    "dp4601e_battery": {
+        "component": "dp4601e",
+        "materials": {"dp4601e": "crs_dp4601e"},
+        "mass": 0.1,
+        "parts": [["dp4601e", [0, 0, 0], 0, ["battery", "belt_clip"]]],
+        "recenter": True,
+        # From behind: the pack is the radio's rear shell, open towards the front
+        "icon_view": [0.5, -1, 0.6],
     },
     "uv5r_battery": {
         "component": "uv5r",

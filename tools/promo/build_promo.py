@@ -26,15 +26,17 @@ import build_models as bm  # noqa: E402
 
 IMG = os.path.join(bm.ROOT, "img")
 FONT = r"C:\Windows\Fonts\bahnschrift.ttf"
-TITLE, SUBTITLE = "CIVILIAN RADIO SUITE", "Baofeng UV-5R and Yaesu VX-8 for ACRE2"
+TITLE, SUBTITLE = "CIVILIAN RADIO SUITE", "Baofeng UV-5R, Yaesu VX-8 and DP4601e for ACRE2"
 
 # Scene items -> parts, taken from the model specs
 ITEMS = {
     "uv5r": bm.MODELS["uv5r"]["parts"],
     # The whole entity: the model leaves the display glass out (the radio window draws the LCD)
     "vx8": [["vx8", [0, 0, 0], 0]],
+    "dp4601e": bm.MODELS["dp4601e"]["parts"],
     "uv5r_battery": bm.MODELS["uv5r_battery"]["parts"],
     "vx8_battery": bm.MODELS["vx8_battery"]["parts"],
+    "dp4601e_battery": bm.MODELS["dp4601e_battery"]["parts"],
 }
 
 
