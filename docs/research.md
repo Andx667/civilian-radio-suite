@@ -63,6 +63,23 @@ Model III, with the full keypad. Sources: Motorola's XTS 5000 spec sheets [R3-4-
 | Controls | 16-position channel knob, slanted on/off/volume knob, 2-position concentric switch, 3-position toggle switch, emergency button, side buttons; front: 3 soft keys, 3 navigation keys, 4 × 3 keypad; LCD with 4 lines of 12 characters | both | both knobs and the front keys |
 | Size, weight | 6.58 × 2.44 × 1.83 in (167 × 62 × 46 mm) and 12.5 oz (354 g) without battery; NiMH battery 9.53 oz (270 g) | sheet 2 | model scaled to 167 mm high; 624 g |
 
+## Sepura STP8000
+
+The hand-portable of many European police, fire and rescue services (Germany's BOS, Britain's Airwave), a TETRA radio. The scan has no model label; the separate on/off and soft keys above the display and the key layout match the front view in the German [quick guide](https://digitalfunk.rlp.de/fileadmin/digitalfunk/Downloads/StP_8000_kurz.pdf) (Selectric/Sepura, 09/2009), the source for the table. The similar STP9000 has the same size and the same 1160 and 1880 mAh batteries ([product page](https://sepura.com/devices/stp9000-tetra-radio/)).
+
+| Item | Real value | Source | Used |
+| --- | --- | --- | --- |
+| Bands (TX) | 380–430 MHz | quick guide | 380–430 MHz, and 136–174 MHz (see *Decisions*) |
+| Transmit power | up to 1.8 W (class 3L) | quick guide | 1.8 W, the display rounds it to 2W |
+| Modes | TETRA, trunked (TMO) and direct (DMO), encryption | quick guide | analogue only: ACRE2 has no TETRA |
+| Channels | talk groups in folders | quick guide | 16 per band |
+| Receiver | −112 dBm static (−115 dBm typical) | quick guide | BF-888S values (see *Decisions*) |
+| GPS | built in, optional | quick guide | built in |
+| Battery | standard 1160 mAh and high capacity 1880 mAh | STP9000 page; STP8000: *unverified* | 16 h while silent, ×5 while transmitting (see *Decisions*) |
+| Controls | endless Navi knob (volume, menus), on/off and mode key, soft key, two context keys named by the display, four-way pad, green and red phone keys, 12-key keypad; PTT and side key, emergency button between knob and antenna | quick guide | knob, on/off key and the front keys |
+| Display | 38 × 30 mm colour TFT, 176 × 220 pixels | quick guide | |
+| Size, weight | 133 × 61 × 31 mm, under 250 g with the standard battery; 35 mm, under 275 g with the high capacity one | quick guide | model scaled to 132 mm high; 270 g |
+
 ## Motorola GM3689
 
 No manual or data sheet could be read for it; the values come from dealers' pages for the [GM3688](https://www.hi-radio.com/product/motorola-gm3688-mobile-two-way-radio-uhf-vhf-car-vehicle-walkie-talkie/) ([another](https://www.etmyradios.com/motorola-long-range-25w-mobile-radio-gm3688-product/)), its sister model with the same housing, and from the model.
@@ -94,6 +111,12 @@ From ACRE2's source (`addons/sys_bf888s`): 400–470 MHz, 5 W, 16 channels, rece
 - **XTS 5000 has both bands** (gameplay): the real radio comes as a VHF or a UHF model; like the DP4601e this one has both. The UHF R1 band covers the BF-888S channels as it is. One transmit power, 5 W.
 - **XTS 5000 receiver** (gameplay): it keeps the BF-888S's values like the other CRS radios, although its datasheet sensitivity (0.20–0.25 µV, about −121 to −119 dBm) is better.
 - **XTS 5000 soft keys**: on the real radio the display names what they do, depending on the programming; here they are MENU, BAND (standing in for zones) and LINK.
+- **STP8000 has a VHF band** (gameplay): the real radio only has 380–430 MHz. Like all the suite's radios it gets the VHF band too, so it reaches the suite's own net; its real band covers the BF-888S channels.
+- **STP8000 transmit power**: the real 1.8 W, the least of the suite's radios, so it doesn't reach as far. The real radio makes up for it with a network of base stations.
+- **STP8000 receiver** (gameplay): the BF-888S's values like the other CRS radios.
+- **STP8000 battery**: no running time was found; 16 h is the DP4601e's 18 h scaled from its 2100 mAh to the high capacity battery's 1880 mAh.
+- **STP8000 GPS**: optional in the real radio, treated as fitted like the VX-8's.
+- **STP8000 keys**: the context keys do what the display says, like on the real radio: the left one is MENU (and confirms in the menu), the right one BAND, in place of the real radio's TMO/DMO. The green key opens the LINK page (the real one shows the call history), the red one ends an input or leaves the menu.
 - **GM3689 is never carried** (user decision): it has no battery, so it is only used in a vehicle rack or as a radio station, and can't be taken out of either.
 - **GM3689 has both bands** (gameplay): like the DP4601e, its UHF band reaches down to 400 MHz (the real one starts at 403 MHz) for the BF-888S channels. 25 W on both bands.
 - **GM3689 receiver** (gameplay): the BF-888S's values like the other CRS radios.

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="crs">
+    <Package name="stp8000">
+        <Key ID="STR_crs_stp8000_Battery_DescriptionShort">
+            <English>Battery for the STP8000</English>
+            <German>Akku für das STP8000</German>
+        </Key>
+        <Key ID="STR_crs_stp8000_Battery_DisplayName">
+            <English>STP8000 Battery</English>
+            <German>STP8000-Akku</German>
+        </Key>
+        <Key ID="STR_crs_stp8000_DescriptionShort">
+            <English>European police and fire service handheld radio</English>
+            <German>Europäisches Handfunkgerät für Polizei und Feuerwehr</German>
+        </Key>
+        <Key ID="STR_crs_stp8000_DisplayName">
+            <English>STP8000</English>
+            <German>STP8000</German>
+        </Key>
+    </Package>
+</Project>
