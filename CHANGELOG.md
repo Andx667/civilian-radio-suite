@@ -13,6 +13,8 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-12
+
 ### Changed
 
 * DP4601e - Change the boot screen to show the radio's name instead of the brand (#16) by Andx
