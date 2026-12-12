@@ -36,4 +36,3 @@ The Motorola XTS 5000 Model III (full keypad and display), an American public-sa
 - The model's display is always blank; only the radio window shows a reading.
 - The channel selector's dial is painted with numbers 1 to 5 only, so it doesn't show the channel: read it off the display.
 - The battery item is an open shell: seen from the front, its inside isn't drawn.
-- The texture carries the Motorola name and logo, like the real radio's front.

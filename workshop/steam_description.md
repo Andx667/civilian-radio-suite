@@ -29,7 +29,7 @@ Yaesu VX-8 model: [Radio Yaesu VX-8](https://sketchfab.com/3d-models/radio-yaesu
 
 DP4601e model: [Walkie Talkie Radio Motorola DP4601e 3D model](https://sketchfab.com/3d-models/walkie-talkie-radio-motorola-dp4601e-3d-model-978afc922f974987bda03bed9e24cdc6) by Chernix, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: scaled, reduced in detail, split into parts.
 
-XTS 5000 model: [Walkie Talkie XTS5000](https://sketchfab.com/3d-models/walkie-talkie-xts5000-9d0cff6aca644d5899b443f0d92d5888) by zombitt, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: scaled, reduced in detail, split into parts.
+XTS 5000 model: [Walkie Talkie XTS5000](https://sketchfab.com/3d-models/walkie-talkie-xts5000-9d0cff6aca644d5899b443f0d92d5888) by zombitt, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: scaled, reduced in detail, split into parts, brand marks removed.
 
 # Source & Issues
 

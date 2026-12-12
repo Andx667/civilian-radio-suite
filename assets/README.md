@@ -19,7 +19,7 @@ The UV-5R model is **non-commercial**: the mod may only be distributed for free.
 
 ```text
 assets/
-  textures/   textures from the downloads, unchanged (glTF baseColor, metallicRoughness,
+  textures/   textures from the downloads, unchanged except the XTS 5000's (glTF baseColor, metallicRoughness,
               normal, emissive, specularf0), prefixed with the radio (uv5r_, vx8_, dp4601e_,
               xts5000_)
   entities/   one .blend per entity; materials link ../textures relatively, nothing is packed
@@ -103,7 +103,7 @@ The download is one merged mesh (Sketchfab's material merger) of 299 loose piece
 
 ### XTS 5000
 
-For the `xts5000` addon. Imported the same way, turned 90° so the front faces +Y, and scaled (factor 0.862 on an import at 0.3 m) so the body is 167 mm tall, the height on Motorola's [spec sheet](https://www.abix.com.br/wp-content/uploads/Ficha-XTS5000.pdf) (6.58 × 2.44 in, 167 × 62 mm); the width then matches too. One material, `xts5000` (baseColor, metallicRoughness, normal, 4096²). The textures carry the Motorola name and logo. The download's metalness map marks the LCD as metal, which renders it dark; the material leaves metalness out. The meshes are unchanged, only split into parts:
+For the `xts5000` addon. Imported the same way, turned 90° so the front faces +Y, and scaled (factor 0.862 on an import at 0.3 m) so the body is 167 mm tall, the height on Motorola's [spec sheet](https://www.abix.com.br/wp-content/uploads/Ficha-XTS5000.pdf) (6.58 × 2.44 in, 167 × 62 mm); the width then matches too. One material, `xts5000` (baseColor, metallicRoughness, normal, 4096²). The Motorola name and logo were removed from all three textures (front, battery and the embossed marks on the housing and antenna), covered with the surface next to them; the "XTS 5000" labels stay. The download's metalness map marks the LCD as metal, which renders it dark; the material leaves metalness out. The meshes are unchanged, only split into parts:
 
 | Part | What it is |
 | --- | --- |

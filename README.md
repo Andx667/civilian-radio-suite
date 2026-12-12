@@ -50,7 +50,7 @@ For new contributors, see the [Contributing Setup & Guidelines](./.github/CONTRI
 - Baofeng UV-5R: [Handheld Portable Radio – Walkie Talkie](https://sketchfab.com/3d-models/handheld-portable-radio-walkie-talkie-282d16b8d5a84343953eb6d8d135722a) by Andrzej Borkowski, licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); modified: scaled, reduced in detail, split into parts
 - Yaesu VX-8: [Radio Yaesu VX-8](https://sketchfab.com/3d-models/radio-yaesu-vx-8-aff7fc139e114b96ab81834c1ad04670) by Origamix, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); modified: scaled, reduced in detail, split into parts
 - DP4601e: [Walkie Talkie Radio Motorola DP4601e 3D model](https://sketchfab.com/3d-models/walkie-talkie-radio-motorola-dp4601e-3d-model-978afc922f974987bda03bed9e24cdc6) by Chernix, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); modified: scaled, reduced in detail, split into parts
-- XTS 5000: [Walkie Talkie XTS5000](https://sketchfab.com/3d-models/walkie-talkie-xts5000-9d0cff6aca644d5899b443f0d92d5888) by zombitt, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); modified: scaled, reduced in detail, split into parts
+- XTS 5000: [Walkie Talkie XTS5000](https://sketchfab.com/3d-models/walkie-talkie-xts5000-9d0cff6aca644d5899b443f0d92d5888) by zombitt, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); modified: scaled, reduced in detail, split into parts, brand marks removed
 - The shared radio code is based on [M3TR Radio Suite](https://github.com/Andx667/m3tr-radio-suite), the model pipeline on [Russian Radio Suite](https://github.com/Andx667/russian-radio-suite)
 
 ## License

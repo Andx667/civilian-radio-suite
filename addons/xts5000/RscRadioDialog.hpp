@@ -83,8 +83,8 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         class MenuLine2: MenuTitle {LCD_POS(0.04,0.6,0.92,0.17); crs_field = "line2";};
         class MenuHint: MenuTitle {LCD_POS(0.04,0.8,0.92,0.16); crs_field = "hint";};
 
-        // Boot screen: the logo, then its name and a progress bar
-        class BootLogo: EGVAR(common,LcdText) {LCD_POS(0.04,0.3,0.92,0.38); style = 2; crs_page = "logo"; text = "MOTOROLA";};
+        // Boot screen: the radio's name in place of a brand logo, then the name and a progress bar
+        class BootLogo: EGVAR(common,LcdText) {LCD_POS(0.04,0.3,0.92,0.38); style = 2; crs_page = "logo"; text = "XTS 5000";};
         class BootName: EGVAR(common,LcdText) {LCD_POS(0.04,0.12,0.92,0.3); style = 2; crs_page = "boot"; crs_field = "name";};
         class BootProgress: EGVAR(common,LcdBar) {LCD_POS(0.1,0.6,0.8,0.14); crs_page = "boot"; crs_field = "progress";};
 
