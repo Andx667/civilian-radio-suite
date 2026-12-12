@@ -19,6 +19,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 * GM3689 - Add the GM3689 as an ACRE2 vehicle radio, with a radio window, a rack for vehicles and a radio station to place in Eden and Zeus (#17) by Andx
 * STP8000 - Add the STP8000, the handheld of European police and fire services, as an ACRE2 radio, with a radio window, context keys, a keypad, GPS and a battery (#18) by Andx
 
+### Fixed
+
+* Common - Fix the grid on the GPS page being cut off on the DP4601e (#18) by Andx
+
 ## [1.1.0] - 2026-12-11
 
 ### Added
