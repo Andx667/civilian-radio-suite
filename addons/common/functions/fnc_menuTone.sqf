@@ -74,5 +74,6 @@ createHashMapFromArray [
     ] select (GVAR(menuInput) != "")],
     // Channels are numbered 1-16 within their band (see menuBand)
     ["line2", format ["%1 CH%2%3 TX+RX", BAND_NAMES select floor (_channel / CHANNEL_COUNT), ["", "0"] select (_channel % CHANNEL_COUNT < 9), _channel % CHANNEL_COUNT + 1]],
-    ["hint", ["", "0 = OFF  MENU = SET"] select GVAR(menuDigits)]
+    ["hint", ["", "0 = OFF"] select GVAR(menuDigits)],
+    ["enter", ["", "SET"] select GVAR(menuDigits)]
 ]

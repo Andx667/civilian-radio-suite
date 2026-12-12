@@ -108,7 +108,7 @@ RADIOS = {
             ["left", "volume", "On/off/volume", "Left click up, right click down;\nall the way down switches off", "volume"],
             ["right", "channel", "Channel knob", "Left click next, right click\nprevious channel", "channel"],
             ["left", "display", "Display", "Home screen and menu pages", "display", [-0.08, 0]],
-            ["left", "key:soft1", "MENU", "Open the menu; confirm input", "key:soft1"],
+            ["left", "key:soft1", "Soft key", "Does what the display says above it:\nMENU, SET, UHF, HEADSET ...", "key:soft1"],
             ["right", 0.594, "BAND", "Switch between VHF and UHF", "key:soft2"],
             ["right", "key:soft3", "LINK", "Open the LINK page", "key:soft3"],
             ["left", "key:home", "Home", "Delete digit, back to home", "key:home"],

@@ -72,16 +72,20 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         class LcdChannel: EGVAR(common,LcdText) {LCD_POS(0.04,0.27,0.26,0.2); crs_field = "channel2";};
         class LcdFrequency: EGVAR(common,LcdText) {LCD_POS(0.2,0.22,0.76,0.34); style = 1; crs_field = "frequency";};
         class LcdName: EGVAR(common,LcdText) {LCD_POS(0.04,0.58,0.92,0.18); crs_field = "channelName";};
-        class LcdSoft1: EGVAR(common,LcdText) {LCD_POS(0.04,0.81,0.26,0.15); style = 2; text = "MENU";};
-        class LcdSoft2: LcdSoft1 {LCD_POS(0.37,0.81,0.26,0.15); text = "BAND";};
-        class LcdSoft3: LcdSoft1 {LCD_POS(0.7,0.81,0.26,0.15); text = "LINK";};
+        class LcdSoft1: EGVAR(common,LcdText) {LCD_POS(-0.02,0.82,0.38,0.12); style = 2; text = "MENU";};
+        class LcdSoft2: LcdSoft1 {LCD_POS(0.37,0.82,0.26,0.12); text = "BAND";};
+        class LcdSoft3: LcdSoft1 {LCD_POS(0.7,0.82,0.26,0.12); text = "LINK";};
 
-        // Menu pages: title and page number, a large line, a small line and a hint
-        class MenuTitle: EGVAR(common,LcdText) {LCD_POS(0.04,0.03,0.6,0.17); crs_page = "menu"; crs_field = "title";};
-        class MenuNumber: MenuTitle {LCD_POS(0.64,0.03,0.32,0.17); style = 1; crs_field = "number";};
-        class MenuLine1: MenuTitle {LCD_POS(0.04,0.24,0.92,0.32); crs_field = "line1";};
-        class MenuLine2: MenuTitle {LCD_POS(0.04,0.6,0.92,0.17); crs_field = "line2";};
-        class MenuHint: MenuTitle {LCD_POS(0.04,0.8,0.92,0.16); crs_field = "hint";};
+        // Menu pages: title and page number, a large line, a small line, a hint and the soft keys:
+        // the left one does what the page says ("enter", e.g. SET; empty if it does nothing there)
+        class MenuTitle: EGVAR(common,LcdText) {LCD_POS(0.04,0.04,0.6,0.14); crs_page = "menu"; crs_field = "title";};
+        class MenuNumber: MenuTitle {LCD_POS(0.64,0.04,0.32,0.14); style = 1; crs_field = "number";};
+        class MenuLine1: MenuTitle {LCD_POS(0.04,0.2,0.92,0.27); crs_field = "line1";};
+        class MenuLine2: MenuTitle {LCD_POS(0.04,0.49,0.92,0.15); crs_field = "line2";};
+        class MenuHint: MenuTitle {LCD_POS(0.04,0.65,0.92,0.14); crs_field = "hint";};
+        class MenuSoft1: LcdSoft1 {LCD_POS(-0.02,0.82,0.38,0.12); crs_page = "menu"; crs_field = "enter"; text = "";};
+        class MenuSoft2: LcdSoft2 {LCD_POS(0.37,0.82,0.26,0.12); crs_page = "menu";};
+        class MenuSoft3: LcdSoft3 {LCD_POS(0.7,0.82,0.26,0.12); crs_page = "menu";};
 
         // Boot screen: the radio's name in place of a brand logo, then the name and a progress bar
         class BootLogo: EGVAR(common,LcdText) {LCD_POS(0.04,0.3,0.92,0.38); style = 2; crs_page = "logo"; text = "XTS 5000";};
