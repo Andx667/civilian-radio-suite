@@ -1,6 +1,6 @@
 # Civilian Radio Suite
 
-**Civilian Radio Suite** (CRS) adds civilian handheld radios to ACRE2: the Baofeng UV-5R, the Yaesu VX-8 and the DP4601e. They work with ACRE2's own radios, with radio windows and menus like M3TR Radio Suite's.
+**Civilian Radio Suite** (CRS) adds civilian handheld radios to ACRE2: the Baofeng UV-5R, the Yaesu VX-8, the DP4601e and the XTS 5000. They work with ACRE2's own radios, with radio windows and menus like M3TR Radio Suite's.
 
 # Requirements
 
@@ -10,7 +10,7 @@
 
 # Features
 
-- Baofeng UV-5R, Yaesu VX-8 and DP4601e handhelds as ACRE2 radios, with radio windows like the real radios': turning knobs, clickable keys and a working display
+- Baofeng UV-5R, Yaesu VX-8, DP4601e and XTS 5000 handhelds as ACRE2 radios, with radio windows like the real radios': turning knobs, clickable keys and a working display
 - Two bands, switched in the radio's menu: the upper band works with ACRE2's Baofeng BF-888S out of the box, the lower band is the suite's own net
 - Radio menus: channel select, band, frequency and CTCSS tone per channel, headset or loudspeaker, battery and link status
 - GPS built into the VX-8 and the DP4601e; their LINK page shows the grid of the station last heard, like the VX-8's APRS position reports
@@ -28,6 +28,8 @@ Baofeng UV-5R model: [Handheld Portable Radio – Walkie Talkie](https://sketchf
 Yaesu VX-8 model: [Radio Yaesu VX-8](https://sketchfab.com/3d-models/radio-yaesu-vx-8-aff7fc139e114b96ab81834c1ad04670) by Origamix, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: scaled, reduced in detail, split into parts.
 
 DP4601e model: [Walkie Talkie Radio Motorola DP4601e 3D model](https://sketchfab.com/3d-models/walkie-talkie-radio-motorola-dp4601e-3d-model-978afc922f974987bda03bed9e24cdc6) by Chernix, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: scaled, reduced in detail, split into parts.
+
+XTS 5000 model: [Walkie Talkie XTS5000](https://sketchfab.com/3d-models/walkie-talkie-xts5000-9d0cff6aca644d5899b443f0d92d5888) by zombitt, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Modified: scaled, reduced in detail, split into parts, brand marks removed.
 
 # Source & Issues
 

@@ -17,6 +17,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 * DP4601e - Change the boot screen to show the radio's name instead of the brand (#16) by Andx
 
+### Added
+
+* XTS 5000 - Add the XTS 5000 as an ACRE2 radio, with a radio window, channel and volume knobs, soft keys, a keypad and a battery (#15) by Andx
+
 ## [1.1.0] - 2026-12-11
 
 ### Added

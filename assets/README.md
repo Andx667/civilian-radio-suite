@@ -11,6 +11,7 @@ All models come from Sketchfab and must be credited wherever the mod is publishe
 | Baofeng UV-5R | [Handheld Portable Radio – Walkie Talkie](https://sketchfab.com/3d-models/handheld-portable-radio-walkie-talkie-282d16b8d5a84343953eb6d8d135722a) | Andrzej Borkowski (abg_3d) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | Yaesu VX-8 | [Radio Yaesu VX-8](https://sketchfab.com/3d-models/radio-yaesu-vx-8-aff7fc139e114b96ab81834c1ad04670) | Origamix | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | DP4601e | [Walkie Talkie Radio Motorola DP4601e 3D model](https://sketchfab.com/3d-models/walkie-talkie-radio-motorola-dp4601e-3d-model-978afc922f974987bda03bed9e24cdc6) | Chernix | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| XTS 5000 | [Walkie Talkie XTS5000](https://sketchfab.com/3d-models/walkie-talkie-xts5000-9d0cff6aca644d5899b443f0d92d5888) | zombitt | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 The UV-5R model is **non-commercial**: the mod may only be distributed for free.
 
@@ -18,8 +19,9 @@ The UV-5R model is **non-commercial**: the mod may only be distributed for free.
 
 ```text
 assets/
-  textures/   textures from the downloads, unchanged (glTF baseColor, metallicRoughness,
-              normal, emissive, specularf0), prefixed with the radio (uv5r_, vx8_, dp4601e_)
+  textures/   textures from the downloads, unchanged except the XTS 5000's (glTF baseColor, metallicRoughness,
+              normal, emissive, specularf0), prefixed with the radio (uv5r_, vx8_, dp4601e_,
+              xts5000_)
   entities/   one .blend per entity; materials link ../textures relatively, nothing is packed
 ```
 
@@ -40,6 +42,7 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | `uv5r.blend` | Baofeng UV-5R with battery and antenna | 49 | 16,760 | 0.065 × 0.040 × 0.248 (body 0.058 × 0.034 × 0.111) |
 | `vx8.blend` | Yaesu VX-8(R) with stub antenna | 17 | 10,726 | 0.061 × 0.030 × 0.142 (body 0.058 × 0.024 × 0.095) |
 | `dp4601e.blend` | DP4601e with battery, belt clip and antenna | 23 | 18,436 | 0.068 × 0.038 × 0.226 (body 0.061 × 0.027 × 0.130) |
+| `xts5000.blend` | XTS 5000 with battery and antenna | 12 (+ 5 markers) | 4,336 (+ 79) | 0.064 × 0.039 × 0.259 (body 0.062 × 0.039 × 0.167) |
 | `vx8_battery.blend` | stand-in VX-8 battery pack | 4 | 116 | 0.056 × 0.011 × 0.066 |
 
 Both were imported through MCP for Blender's Sketchfab integration (glTF), turned so the front faces +Y, and scaled so the body matches the real radio's published size: UV-5R 58 × 110 × 32 mm (factor 0.826 on the import), VX-8 60 × 95 mm (factor 0.475). The downloads' proportions matched those figures within a few millimetres. FBX hierarchies and empties were removed; the meshes are unchanged.
@@ -97,6 +100,21 @@ The download is one merged mesh (Sketchfab's material merger) of 299 loose piece
 | `accessory_cover` | universal connector cover on the right side, with its screw |
 | `battery`, `belt_clip` | battery pack (rear half) and the clip on it |
 | `antenna` | whip antenna |
+
+### XTS 5000
+
+For the `xts5000` addon. Imported the same way, turned 90° so the front faces +Y, and scaled (factor 0.862 on an import at 0.3 m) so the body is 167 mm tall, the height on Motorola's [spec sheet](https://www.abix.com.br/wp-content/uploads/Ficha-XTS5000.pdf) (6.58 × 2.44 in, 167 × 62 mm); the width then matches too. One material, `xts5000` (baseColor, metallicRoughness, normal, 4096²). The Motorola name and logo were removed from all three textures (front, battery and the embossed marks on the housing and antenna), covered with the surface next to them; the "XTS 5000" labels stay. The download's metalness map marks the LCD as metal, which renders it dark; the material leaves metalness out. The meshes are unchanged, only split into parts:
+
+| Part | What it is |
+| --- | --- |
+| `body`, `top_cover` | housing with the keys and the LCD painted on, top plate |
+| `battery` | battery pack on the back |
+| `knob_channel`, `channel_base` | channel selector and its fixed dial (numbers 1 to 5), cut apart so only the knob turns |
+| `knob_volume`, `volume_base` | on/off/volume knob, leaning 14.7° outwards, and its fixed collar |
+| `toggle`, `toggle_base` | the A/B/C switch |
+| `key_ptt`, `accessory_cover` | PTT on the left side, connector cover on the right |
+| `antenna` | whip antenna |
+| `display`, `key_soft`, `key_home`, `key_nav`, `keypad` | markers: copies of those bits of the housing's front, a hair in front of it, which give the radio window its LCD and key regions. The in-game model leaves them out. |
 
 ## Docs pictures
 

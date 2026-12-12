@@ -44,6 +44,7 @@ TEXTURE_SETS = {
     "crs_vx8_battery": ("vx8", "#(argb,8,8,3)color(0.02,0.02,0.02,1,CO)"),
     "crs_vx8_contacts": ("vx8", "#(argb,8,8,3)color(0.8,0.6,0.2,1,CO)"),
     "crs_dp4601e": ("dp4601e", "dp4601e"),
+    "crs_xts5000": ("xts5000", "xts5000"),
 }
 # Textures are at most this size (the 4096 sources would make the mod much bigger for detail
 # nobody sees on a radio)
@@ -89,7 +90,8 @@ PLAIN_SMDI = "#(argb,8,8,3)color(1,0.15,0.4,1,SMDI)"
 # knob's vertical axis, anticlockwise seen from above, relative to the modelled position. The
 # index of a position is the state the radio window shows it for (common renderGui):
 # channel = channel index, volume = volume / 0.2, power = 0 off / 1 on. The display region is
-# found in the render (the lit LCD).
+# found in the render (the lit LCD). A knob that stands at an angle has its own "axis" [x, y, z]
+# (the XTS 5000's volume knob).
 # A moving part (the MR3000P battery) has "offsets" instead of "angles": one [x, y, z] move in
 # metres per frame of its animation, with "hidden" to leave it out of the background (the
 # dialog shows or fades its picture instead) and "frame_size" for frames larger than 128 px.
@@ -120,6 +122,13 @@ VX8_GUI_OBJECTS = (*VX8_OBJECTS, "glass_screen", "screen_small")
 
 # DP4601e: one part, decimated as a whole like the UV-5R (23 objects, many of them small keys)
 DP4601E_PARTS = [["dp4601e", [0, 0, 0], 0]]
+
+# XTS 5000: its keys and LCD are painted on the housing. "display", "key_soft", "key_home", "key_nav"
+# and "keypad" are copies of those bits of the housing's front, a hair in front of it, for the radio
+# window's regions; the model leaves them out.
+XTS5000_OBJECTS = ("body", "battery", "top_cover", "channel_base", "volume_base", "knob_", "toggle", "key_ptt",
+                   "accessory_cover", "antenna")
+XTS5000_PARTS = [["xts5000", [0, 0, 0], 0, list(XTS5000_OBJECTS)]]
 
 MODELS = {
     "uv5r": {
@@ -256,6 +265,57 @@ MODELS = {
         "parts": [["dp4601e", [0, 0, 0], 0, ["battery", "belt_clip"]]],
         "recenter": True,
         # From behind: the pack is the radio's rear shell, open towards the front
+        "icon_view": [0.5, -1, 0.6],
+    },
+    "xts5000": {
+        "component": "xts5000",
+        "materials": {"xts5000": "crs_xts5000"},
+        # 354 g and 270 g for the 1800 mAh NiMH battery
+        "mass": 0.62,
+        "parts": XTS5000_PARTS,
+        "cylinders": ["antenna"],
+        # The source has 4.3k faces: LOD 1 is the full mesh
+        "lods": [[1, 1.0], [2, 0.45], [4, 0.2], [8, 0.1]],
+        "cylinder_ratio": 0.2,
+        "hull": [[[-0.0316, -0.0193, 0.0], [0.0328, 0.0193, 0.1698]]],
+        "antenna": [[-0.0251, -0.0172, 0.1619], [-0.0112, -0.0033, 0.2586]],
+        "icon_view": [-0.6, 1, 2.2],
+        "gui": {
+            "parts": [["xts5000", [0, 0, 0], 0]],
+            # From the front and a little above, so the two knobs on top show
+            "view": [0, 1, 0.35],
+            # Lit from the front: the default sun leaves the LCD too dark for its dark text
+            "light": [0.3, 1, 0.7],
+            # Channel selector (16 positions all the way round, clockwise) and the on/off/volume
+            # knob, which leans outwards (all the way down is off: crs_volumeIsPower)
+            "knobs": {
+                "channel": {"objects": ["knob_channel"], "angles": [-22.5 * i for i in range(16)]},
+                "volume": {"objects": ["knob_volume"], "angles": VOLUME_ANGLES, "axis": [0.253, 0, 0.968]},
+                # The whip as an overlay that runs out of the top of the window, like the UV-5R's
+                "antenna_overlay": {"objects": ["antenna"], "offsets": [[0, 0, 0]], "hidden": True,
+                                    "frame": False, "clip": True},
+            },
+            # The three soft keys under the LCD, the home key, the four-way pad and the 3 x 4
+            # keypad. The data key and the side buttons have no use here.
+            "keys": {
+                "key_soft": [["soft1", "soft2", "soft3"]],
+                "key_home": [["home"]],
+                "key_nav": "dpad",
+                "keypad": [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["star", "0", "hash"]],
+            },
+            # The housing gives the battery button's width and bottom edge (the battery is on the
+            # back)
+            "buttons": {"display": ["display"], "battery": ["body"]},
+        },
+    },
+    # The battery pack on the radio's back, a separate part of the model
+    "xts5000_battery": {
+        "component": "xts5000",
+        "materials": {"xts5000": "crs_xts5000"},
+        "mass": 0.27,
+        "parts": [["xts5000", [0, 0, 0], 0, ["battery"]]],
+        "recenter": True,
+        # From behind: the pack is open towards the radio
         "icon_view": [0.5, -1, 0.6],
     },
     "uv5r_battery": {

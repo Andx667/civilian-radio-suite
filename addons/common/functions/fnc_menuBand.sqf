@@ -39,5 +39,5 @@ createHashMapFromArray [
     ["title", "BAND"],
     ["line1", BAND_NAMES select _band],
     ["line2", format ["%1-%2 MHz", _min, _max]],
-    ["hint", format ["MENU = %1", BAND_NAMES select (1 - _band)]]
+    ["enter", BAND_NAMES select (1 - _band)]
 ]

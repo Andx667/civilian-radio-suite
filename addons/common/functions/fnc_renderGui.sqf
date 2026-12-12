@@ -59,6 +59,12 @@ if (GVAR(bootScreen)) then {
 if (_on && {!GVAR(bootScreen)}) then {
     _fields = ["render"] call (GVAR(menuPages) get GVAR(menuPage));
     _fields set ["number", format ["%1/%2", (GVAR(menuOrder) find GVAR(menuPage)) + 1, count GVAR(menuOrder)]];
+    // What the enter key does: above its soft key if the display has one (XTS 5000), otherwise in the
+    // hint, for a key labelled MENU
+    private _enter = _fields getOrDefault ["enter", ""];
+    if (_enter != "" && {GVAR(lcdControls) findIf {_x select 2 == "enter"} == -1}) then {
+        _fields set ["hint", ([_fields getOrDefault ["hint", ""], "MENU = " + _enter] select {_x != ""}) joinString "  "];
+    };
     if (GVAR(menuMessage) != "") then {_fields set ["hint", GVAR(menuMessage)]};
 };
 {
