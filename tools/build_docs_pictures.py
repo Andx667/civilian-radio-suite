@@ -99,6 +99,24 @@ RADIOS = {
             ["left", "battery_button", "Battery", "Puts in your fullest spare battery", "battery_button"],
         ],
     },
+    "xts5000": {
+        "addon": "xts5000",
+        "dialog": "RscRadioDialog.hpp",
+        "values": {"rxtx": "RX", "band": "VHF", "squelch": "OFF", "power": "5W", "batteryBars": 4, "channel2": "01",
+                   "frequency": "145.000", "channelName": "ALPHA"},
+        "labels": [
+            ["left", "volume", "On/off/volume", "Left click up, right click down;\nall the way down switches off", "volume"],
+            ["right", "channel", "Channel knob", "Left click next, right click\nprevious channel", "channel"],
+            ["left", "display", "Display", "Home screen and menu pages", "display", [-0.08, 0]],
+            ["left", "key:soft1", "MENU", "Open the menu; confirm input", "key:soft1"],
+            ["right", 0.594, "BAND", "Switch between VHF and UHF", "key:soft2"],
+            ["right", "key:soft3", "LINK", "Open the LINK page", "key:soft3"],
+            ["left", "key:home", "Home", "Delete digit, back to home", "key:home"],
+            ["right", "key:right", "Four-way pad", "▲ ▼ channel (home), all four\nturn the menu pages", "key:right"],
+            ["left", "key:4", "Keypad", "Digits on CHAN, FREQ and TONE", "key:4"],
+            ["left", "battery_button", "Battery", "Puts in your fullest spare battery", "battery_button"],
+        ],
+    },
 }
 
 

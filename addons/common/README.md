@@ -1,6 +1,6 @@
 # crs_common
 
-The ACRE2 radio implementation shared by all CRS radios (Baofeng UV-5R, Yaesu VX-8, DP4601e). A radio addon only adds its config, model and radio window picture. Copied from M3TR Radio Suite's `m3trs_common` and cut down: no vehicle racks, radio station, swappable or ground spike antennas, or replaced items; added the two bands.
+The ACRE2 radio implementation shared by all CRS radios (Baofeng UV-5R, Yaesu VX-8, DP4601e, XTS 5000). A radio addon only adds its config, model and radio window picture. Copied from M3TR Radio Suite's `m3trs_common` and cut down: no vehicle racks, radio station, swappable or ground spike antennas, or replaced items; added the two bands.
 
 ## How it works
 
