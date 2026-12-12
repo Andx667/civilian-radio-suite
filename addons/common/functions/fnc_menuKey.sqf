@@ -2,8 +2,9 @@
 /*
  * Author: Andx
  * Handles a key in the radio menu. The current page gets it first (see menuHome); what it doesn't
- * use moves through the pages (GVAR(menuOrder)): "next" and "down", "prev" and "up", "home" and
- * "last", and "clear" goes back to the home page. A page change clears the input. A key with both
+ * use moves through the pages (GVAR(menuOrder)): "next", "prev", "home" and "last", and "clear"
+ * goes back to the home page. "up" and "down" are the next and previous page too, but skip the home
+ * page, where they change the channel. A page change clears the input. A key with both
  * an action and a digit only types once something is typed, so it still turns the pages of a page
  * that takes digits. "band" (the radios' BAND key) switches the band on any page (menuBand). "menu"
  * (the UV-5R's MENU key) opens the menu from the home page and is "enter" on the menu pages.
@@ -31,11 +32,12 @@ if (["key", _action, _digit] call (GVAR(menuPages) get GVAR(menuPage))) exitWith
 
 private _order = GVAR(menuOrder);
 private _index = _order find GVAR(menuPage);
+private _menuCount = count _order - 1; // Without the home page, which is the first one
 private _page = switch (_action) do {
-    case "next";
-    case "down": {_order select ((_index + 1) mod count _order)};
-    case "prev";
-    case "up": {_order select ((_index - 1 + count _order) mod count _order)};
+    case "next": {_order select ((_index + 1) mod count _order)};
+    case "prev": {_order select ((_index - 1 + count _order) mod count _order)};
+    case "up": {_order select (_index mod _menuCount + 1)};
+    case "down": {_order select ((_index - 2 + _menuCount) mod _menuCount + 1)};
     case "home";
     case "clear": {_order select 0};
     case "last": {_order select -1};

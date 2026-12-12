@@ -15,7 +15,7 @@ In the radio window:
 | --- | --- | --- |
 | Knob on top | Volume up | Volume down |
 | MENU | Open the menu (home screen); confirm a typed channel, frequency or tone, or switch an option (in the menu) | |
-| ▲ / ▼ | Next / previous channel of the band (home screen); next / previous menu page (in the menu) | |
+| ▲ / ▼ | Next / previous channel of the band (home screen); next / previous menu page (in the menu, without leaving it) | |
 | EXIT | Delete the last typed digit; with nothing typed, back to the home screen | |
 | BAND | Switch between the VHF and the UHF band | |
 | Number keys | Type digits on the menu pages | |
