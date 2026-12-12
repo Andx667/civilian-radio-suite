@@ -70,5 +70,5 @@ createHashMapFromArray [
     ["title", "FREQUENCY"],
     ["line1", [_frequency toFixed 3, format ["%1.%2", _typed select [0, 3], _typed select [3, 3]]] select (GVAR(menuInput) != "")],
     ["line2", format ["%1 %2-%3 MHz", BAND_NAMES select _band, _min, _max]],
-    ["hint", ["", "MENU = SET"] select GVAR(menuDigits)]
+    ["enter", ["", "SET"] select GVAR(menuDigits)]
 ]

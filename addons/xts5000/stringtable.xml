@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="crs">
+    <Package name="xts5000">
+        <Key ID="STR_crs_xts5000_Battery_DescriptionShort">
+            <English>Battery for the XTS 5000</English>
+            <German>Akku für das XTS 5000</German>
+        </Key>
+        <Key ID="STR_crs_xts5000_Battery_DisplayName">
+            <English>XTS 5000 Battery</English>
+            <German>XTS-5000-Akku</German>
+        </Key>
+        <Key ID="STR_crs_xts5000_DescriptionShort">
+            <English>Police and fire service handheld radio</English>
+            <German>Handfunkgerät für Polizei und Feuerwehr</German>
+        </Key>
+        <Key ID="STR_crs_xts5000_DisplayName">
+            <English>XTS 5000</English>
+            <German>XTS 5000</German>
+        </Key>
+    </Package>
+</Project>

@@ -5,7 +5,8 @@
  * of GVAR(menuOrder)) take an event: "render" returns the LCD fields (field name -> value, see
  * RscRadioDialog.hpp), "key" gets a key's action and digit (see menuKey) and returns whether the
  * page used it; menuKey handles the rest. The home page uses the home layout of the LCD, the other
- * pages the menu layout (title, number, line1, line2, hint).
+ * pages the menu layout (title, number, line1, line2, hint, and enter: what the enter key does, see
+ * renderGui).
  *
  * Arguments:
  * 0: Event, "render" or "key" <STRING>

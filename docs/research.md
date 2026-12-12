@@ -47,6 +47,22 @@ The limited keypad (LKP) model of the MOTOTRBO DP4000e series. Sources: the [DP4
 | Size, weight | 130 × 55 × 36 mm, 330 g with the 2100 mAh battery | datasheet | model scaled to 130 mm high |
 | Other | Bluetooth, Wi-Fi, man down, AES-256, IP68 | datasheet | not planned |
 
+## Motorola XTS 5000
+
+Model III, with the full keypad. Sources: Motorola's XTS 5000 spec sheets [R3-4-2002A](https://www.abix.com.br/wp-content/uploads/Ficha-XTS5000.pdf) (2002, sheet 1) and a [later one](https://www.ecomeradio.com/Content/upload/pdf/202015814/Motorola-xts5000.pdf) with the VHF and UHF models (sheet 2).
+
+| Item | Real value | Source | Used |
+| --- | --- | --- | --- |
+| Bands (TX) | separate models: VHF 136–174 MHz, UHF R1 380–470 MHz, UHF R2 450–512 MHz, 700/800 MHz | sheet 2 | 136–174 and 380–470 MHz in one radio (see *Decisions*) |
+| Transmit power | VHF 1–6 W, UHF R1 1–5 W | sheet 2 | 5 W |
+| Modes | analogue FM and digital ASTRO 25 (P25), encryption | both | analogue only |
+| Channels | 1000 (early ones 512); top knob with 16 positions | both | 16 per band, one per knob position |
+| Receiver | analogue sensitivity 0.20–0.25 µV (12 dB SINAD) | sheet 2 | BF-888S values (see *Decisions*) |
+| GPS | only through an accessory speaker microphone | sheet 2 | none |
+| Battery | high capacity NiMH 1800 mAh (NTN8923): 9 h at 5/5/90; NiCd 1525 mAh and Li-ion 1650 mAh: 8 h | sheet 1 | 11 h while silent, ×5 while transmitting: 9 h at 5/5/90 |
+| Controls | 16-position channel knob, slanted on/off/volume knob, 2-position concentric switch, 3-position toggle switch, emergency button, side buttons; front: 3 soft keys, 3 navigation keys, 4 × 3 keypad; LCD with 4 lines of 12 characters | both | both knobs and the front keys |
+| Size, weight | 6.58 × 2.44 × 1.83 in (167 × 62 × 46 mm) and 12.5 oz (354 g) without battery; NiMH battery 9.53 oz (270 g) | sheet 2 | model scaled to 167 mm high; 624 g |
+
 ## ACRE2 reference: Baofeng BF-888S
 
 From ACRE2's source (`addons/sys_bf888s`): 400–470 MHz, 5 W, 16 channels, receiver `sinadRating` −119, `sensitivityMin` −116, `sensitivityMax` −50, 22 cm UHF SMA antenna. Default preset: 400.00–400.15 MHz (0.01 MHz steps), CTCSS 69.3 Hz; presets `default2`… continue at 400.16 MHz.
@@ -60,5 +76,8 @@ From ACRE2's source (`addons/sys_bf888s`): 400–470 MHz, 5 W, 16 channels, rece
 - **DP4601e receiver** (gameplay): its datasheet sensitivity (0.16 µV, about −123 dBm) would give it more range than ACRE2's own handhelds; it keeps the BF-888S's values like the other CRS radios.
 - **DP4601e menu without typing**: it has no number keys, so CHAN, FREQ and TONE only show their value. The real radio's channels are programmed with a computer too; missions change them through the preset.
 - **DP4601e P1 and P2**: the real buttons are programmable; P1 switches the band (standing in for zones) and P2 opens the LINK page.
+- **XTS 5000 has both bands** (gameplay): the real radio comes as a VHF or a UHF model; like the DP4601e this one has both. The UHF R1 band covers the BF-888S channels as it is. One transmit power, 5 W.
+- **XTS 5000 receiver** (gameplay): it keeps the BF-888S's values like the other CRS radios, although its datasheet sensitivity (0.20–0.25 µV, about −121 to −119 dBm) is better.
+- **XTS 5000 soft keys**: on the real radio the display names what they do, depending on the programming; here they are MENU, BAND (standing in for zones) and LINK.
 - **UV-5R model labels**: the download reads "TELEXOM VX-6R" (a made-up brand); the in-game name is still Baofeng UV-5R.
 - **Name**: "Baofeng UV-5R" for the walkie-talkie model, which is modelled on it, like ACRE2's "Baofeng BF-888S".

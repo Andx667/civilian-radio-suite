@@ -13,6 +13,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+### Added
+
+* XTS 5000 - Add the XTS 5000 as an ACRE2 radio, with a radio window, channel and volume knobs, soft keys, a keypad and a battery (#15) by Andx
+
 ## [1.1.0] - 2026-12-11
 
 ### Added

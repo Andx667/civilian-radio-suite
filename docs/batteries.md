@@ -10,6 +10,7 @@ Each radio comes with a full battery. With batteries enabled, the battery drains
 | UV-5R Battery | `crs_uv5r_battery` | Baofeng UV-5R | 12 hours |
 | VX-8 Battery | `crs_vx8_battery` | Yaesu VX-8 | 8 hours |
 | DP4601e Battery | `crs_dp4601e_battery` | DP4601e | 18 hours |
+| XTS 5000 Battery | `crs_xts5000_battery` | XTS 5000 | 11 hours |
 
 Each radio only takes its own battery.
 
@@ -23,6 +24,7 @@ Each radio only takes its own battery.
 | Baofeng UV-5R battery life (hours) | 12 | How long a full battery lasts in a radio that is switched on and only receiving. |
 | Yaesu VX-8 battery life (hours) | 8 | The same for the VX-8. |
 | DP4601e battery life (hours) | 18 | The same for the DP4601e. |
+| XTS 5000 battery life (hours) | 11 | The same for the XTS 5000. |
 
 The defaults are about the real radios'. Most missions are shorter: lower the battery life to make batteries matter.
 
@@ -43,7 +45,7 @@ A radio left switched on boots again after its battery is put in or swapped. It 
 
 ### In the radio window
 
-Both radios carry the battery on the back, so the window doesn't show it. Click the strip under the keypad (the model label) to put in the fullest battery you carry; a battery already in the radio goes back to your inventory. This also works while the radio is off with an empty battery. The tooltip shows what a click does.
+All the radios carry the battery on the back, so the window doesn't show it. Click the strip under the keypad (the model label) to put in the fullest battery you carry; a battery already in the radio goes back to your inventory. This also works while the radio is off with an empty battery. The tooltip shows what a click does.
 
 ### With ACE3
 

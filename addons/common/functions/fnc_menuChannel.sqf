@@ -62,5 +62,5 @@ createHashMapFromArray [
         format ["%1 CH %2_", BAND_NAMES select floor (_current / CHANNEL_COUNT), GVAR(menuInput)]
     ] select (GVAR(menuInput) != "")],
     ["line2", [format ["%1 MHz", _frequency toFixed 3], format ["1-%1", _count]] select (GVAR(menuInput) != "")],
-    ["hint", ["", "MENU = SET"] select GVAR(menuDigits)]
+    ["enter", ["", "SET"] select GVAR(menuDigits)]
 ]

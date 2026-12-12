@@ -35,5 +35,5 @@ createHashMapFromArray [
     ["title", "AUDIO"],
     ["line1", ["HEADSET", "SPEAKER"] select _speaker],
     ["line2", ""],
-    ["hint", ["MENU = SPEAKER", "MENU = HEADSET"] select _speaker]
+    ["enter", ["SPEAKER", "HEADSET"] select _speaker]
 ]
