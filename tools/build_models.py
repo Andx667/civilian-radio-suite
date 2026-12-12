@@ -46,6 +46,7 @@ TEXTURE_SETS = {
     "crs_dp4601e": ("dp4601e", "dp4601e"),
     "crs_xts5000": ("xts5000", "xts5000"),
     "crs_gm3689": ("gm3689", "gm3689"),
+    "crs_stp8000": ("stp8000", "stp8000"),
 }
 # Textures are at most this size (the 4096 sources would make the mod much bigger for detail
 # nobody sees on a radio)
@@ -137,6 +138,12 @@ GM3689_BODY = ["body", "display", "key_", "knob_", "led"]
 GM3689_PARTS = [["gm3689", [0, 0, 0], 0, GM3689_BODY],
                 ["gm3689", [-0.1496, 0.04, -0.086], [0, 90, -90], ["mic"]],
                 ["gm3689", [0, 0, 0], 0, ["ground_cord"]]]
+
+# STP8000: a scan in one piece, cut into housing, knob and antenna for the entity. "battery" is a copy of
+# the housing's back for the battery item, "display" and "key_*" / "keypad" of its front for the radio
+# window's regions, like the XTS 5000's; the model leaves them out.
+STP8000_OBJECTS = ("body", "knob_volume", "antenna")
+STP8000_PARTS = [["stp8000", [0, 0, 0], 0, list(STP8000_OBJECTS)]]
 
 MODELS = {
     "uv5r": {
@@ -324,6 +331,56 @@ MODELS = {
         "parts": [["xts5000", [0, 0, 0], 0, ["battery"]]],
         "recenter": True,
         # From behind: the pack is open towards the radio
+        "icon_view": [0.5, -1, 0.6],
+    },
+    "stp8000": {
+        "component": "stp8000",
+        "materials": {"stp8000": "crs_stp8000"},
+        # Under 275 g with the high capacity battery
+        "mass": 0.27,
+        "parts": STP8000_PARTS,
+        "cylinders": ["antenna"],
+        # The source has 4.5k faces: LOD 1 is the full mesh
+        "lods": [[1, 1.0], [2, 0.45], [4, 0.2], [8, 0.1]],
+        "cylinder_ratio": 0.2,
+        "hull": [[[-0.0322, -0.0203, 0.0], [0.0324, 0.0203, 0.134]]],
+        "antenna": [[-0.0235, -0.0069, 0.134], [-0.0125, 0.0093, 0.2956]],
+        "icon_view": [-0.6, 1, 2.2],
+        "gui": {
+            "parts": [["stp8000", [0, 0, 0], 0]],
+            # From the front and a little above, so the knob on top shows
+            "view": [0, 1, 0.35],
+            "light": [0.3, 1, 0.7],
+            "knobs": {
+                # The Navi knob: volume only, the mode key switches the radio on and off
+                "volume": {"objects": ["knob_volume"], "angles": VOLUME_ANGLES},
+                # The whip as an overlay that runs out of the top of the window, like the UV-5R's
+                "antenna_overlay": {"objects": ["antenna"], "offsets": [[0, 0, 0]], "hidden": True,
+                                    "frame": False, "clip": True},
+            },
+            # The two context keys under the LCD, the four-way pad, the green and red phone keys and
+            # the 3 x 4 keypad. The soft key right above the LCD, the side keys and the emergency
+            # button have no use here.
+            "keys": {
+                "key_context_left": [["context_left"]],
+                "key_context_right": [["context_right"]],
+                "key_nav": "dpad",
+                "key_green": [["green"]],
+                "key_red": [["red"]],
+                "keypad": [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["star", "0", "hash"]],
+            },
+            # On/off and mode key left above the LCD. The housing gives the battery button's width
+            # and bottom edge (the battery is on the back).
+            "buttons": {"display": ["display"], "power": ["key_power"], "battery": ["body"]},
+        },
+    },
+    # The battery pack on the radio's back, cut from the scan
+    "stp8000_battery": {
+        "component": "stp8000",
+        "materials": {"stp8000": "crs_stp8000"},
+        "mass": 0.09,
+        "parts": [["stp8000", [0, 0, 0], 0, ["battery"]]],
+        "recenter": True,
         "icon_view": [0.5, -1, 0.6],
     },
     "gm3689": {

@@ -11,6 +11,7 @@ Each handheld comes with a full battery. With batteries enabled, the battery dra
 | VX-8 Battery | `crs_vx8_battery` | Yaesu VX-8 | 8 hours |
 | DP4601e Battery | `crs_dp4601e_battery` | DP4601e | 18 hours |
 | XTS 5000 Battery | `crs_xts5000_battery` | XTS 5000 | 11 hours |
+| STP8000 Battery | `crs_stp8000_battery` | STP8000 | 16 hours |
 
 Each radio only takes its own battery. The [GM3689](gm3689.md) has none: it is never carried.
 
@@ -25,6 +26,7 @@ Each radio only takes its own battery. The [GM3689](gm3689.md) has none: it is n
 | Yaesu VX-8 battery life (hours) | 8 | The same for the VX-8. |
 | DP4601e battery life (hours) | 18 | The same for the DP4601e. |
 | XTS 5000 battery life (hours) | 11 | The same for the XTS 5000. |
+| STP8000 battery life (hours) | 16 | The same for the STP8000. |
 
 The defaults are about the real radios'. Most missions are shorter: lower the battery life to make batteries matter.
 

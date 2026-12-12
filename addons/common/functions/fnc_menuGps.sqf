@@ -24,7 +24,8 @@ private _position = [GVAR(currentRadioId)] call FUNC(getGpsPosition);
 private _lines = if (_position isEqualTo []) then {
     ["NO FIX", ""]
 } else {
-    ["GRID " + mapGridPosition ASLToAGL _position, format ["ALT %1 M", round (_position select 2)]]
+    // Only the digits: with "GRID " in front they run out of the large line on the narrower displays
+    [mapGridPosition ASLToAGL _position, format ["ALT %1 M", round (_position select 2)]]
 };
 
 createHashMapFromArray [
