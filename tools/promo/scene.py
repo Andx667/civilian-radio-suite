@@ -69,7 +69,7 @@ for item, loc, rot in job["place"]:
     bpy.context.view_layer.update()
     # Rest on the table (loc z is then an extra lift)
     low = min((o.matrix_world @ v.co).z for o in objs for v in o.data.vertices)
-    empty.location.z -= low
+    empty.location.z += loc[2] - low
 
 scene = bpy.context.scene
 
