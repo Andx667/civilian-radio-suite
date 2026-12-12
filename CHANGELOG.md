@@ -16,6 +16,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 ### Changed
 
 * DP4601e - Change the boot screen to show the radio's name instead of the brand (#16) by Andx
+* Common - Change ▲ / ▼ in the radio menus: ▲ is now the next page and ▼ the previous one, and they no longer leave the menu for the home screen (#17) by Andx
 
 ### Added
 
