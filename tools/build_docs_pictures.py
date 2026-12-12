@@ -34,7 +34,7 @@ LCD = (48, 51, 92)
 # File suffix -> heading (and line) and text colour: the docs theme's link blues (docs/stylesheets/extra.css)
 # with black, and for the dark theme (shown with #only-dark) its lighter blue with light grey
 VARIANTS = {"": ((26, 117, 168), (20, 20, 20)), "_dark": ((88, 182, 228), (215, 218, 205))}
-# Window picture scale, label column width, line width
+# Window picture scale (a radio's own "scale" wins), label column width, line width
 SCALE, COLUMN, LINE = 1.5, 330, 2
 
 # Labels: side ("left"/"right"), the y of its line (fraction of the window picture; outside the
@@ -115,6 +115,23 @@ RADIOS = {
             ["right", "key:right", "Four-way pad", "▲ ▼ channel (home), all four\nturn the menu pages", "key:right"],
             ["left", "key:4", "Keypad", "Digits on CHAN, FREQ and TONE", "key:4"],
             ["left", "battery_button", "Battery", "Puts in your fullest spare battery", "battery_button"],
+        ],
+    },
+    "gm3689": {
+        "addon": "gm3689",
+        "dialog": "RscRadioDialog.hpp",
+        # A wide window, twice the others' width
+        "scale": 0.5,
+        "values": {"rxtx": "RX", "band": "VHF", "squelch": "OFF", "power": "25W", "channel2": "01",
+                   "frequency": "145.000", "channelName": "ALPHA"},
+        "labels": [
+            ["left", "volume", "On/off/volume", "Left click up, right click down;\nall the way down switches off", "volume"],
+            ["left", -0.06, "▲ ▼", "Channel (home screen);\nmenu page (in the menu)", "key:up"],
+            ["right", -0.06, "Display", "Home screen and menu pages;\nits bottom line names P1 to P4", "display", [0, -0.055]],
+            ["left", 0.8, "P1", "Open the menu;\nswitch an option", "key:p1"],
+            ["left", 0.95, "P2", "Switch between VHF and UHF", "key:p2"],
+            ["right", 0.95, "P3", "Open the LINK page", "key:p3"],
+            ["right", 0.8, "P4", "Back to the home screen", "key:p4"],
         ],
     },
 }
@@ -218,8 +235,9 @@ def window_picture(name, spec, font, tmp):
     region = {r: [regions[f"GUI_{r.upper()}_{a}"] for a in "XYWH"] for r in region}
     picture = to_png(os.path.join(ui, f"crs_{name}_gui_ca.paa"), os.path.join(tmp, "gui.png"))
     size = picture.size
-    # Knobs at their default position (channel 1, volume 0.8) and the UV-5R's antenna
-    layers = [("channel", "channel_0"), ("volume", "volume_4"), ("antenna_overlay", "antenna_overlay_0")]
+    # Knobs at their default position (channel 1, volume 0.8) and the UV-5R's antenna or the GM3689's cord
+    layers = [("channel", "channel_0"), ("volume", "volume_4"), ("antenna_overlay", "antenna_overlay_0"),
+              ("cord_overlay", "cord_overlay_0")]
     canvas = Image.new("RGBA", size, (0, 0, 0, 0))
     canvas.alpha_composite(picture)
     for key, frame in layers:
@@ -239,9 +257,10 @@ def window_picture(name, spec, font, tmp):
     draw_lcd(window, font, os.path.join(addon, spec["dialog"]), region["display"], spec["values"])
     canvas = window
     # The battery button: the strip under the keypad, down to the battery's bottom edge (as in the dialogs)
-    bx, by, bw, bh = region["battery"]
-    kx, ky, kw, kh = region["keypad"]
-    region["battery_button"] = [bx, ky + kh, bw, by + bh - ky - kh]
+    if "battery" in region:
+        bx, by, bw, bh = region["battery"]
+        kx, ky, kw, kh = region["keypad"]
+        region["battery_button"] = [bx, ky + kh, bw, by + bh - ky - kh]
     if keys:
         kx, ky, kw, kh = region["keypad"]
         for key, (x, y, w, h) in keys.items():
@@ -258,6 +277,7 @@ def centre(region, target, offset=(0, 0)):
 
 def build(name):
     spec = RADIOS[name]
+    scale = spec.get("scale", SCALE)
     with tempfile.TemporaryDirectory() as tmp:
         font = Lcd14(tmp)
         window, region = window_picture(name, spec, font, tmp)
@@ -266,11 +286,11 @@ def build(name):
     ys, xs = np.nonzero(alpha.any(axis=1))[0], np.nonzero(alpha.any(axis=0))[0]
     box = (xs[0], ys[0], xs[-1] + 1, ys[-1] + 1)
     radio = window.crop(box)
-    radio = radio.resize((round(radio.width * SCALE), round(radio.height * SCALE)), Image.LANCZOS)
+    radio = radio.resize((round(radio.width * scale), round(radio.height * scale)), Image.LANCZOS)
     W, H = window.size
 
     def to_canvas(fx, fy):
-        return (fx * W - box[0]) * SCALE + COLUMN, (fy * H - box[1]) * SCALE + top
+        return (fx * W - box[0]) * scale + COLUMN, (fy * H - box[1]) * scale + top
 
     labels = []
     for side, line_y, heading, text, target, *offset in spec["labels"]:
@@ -285,8 +305,8 @@ def build(name):
         labels.append((side, line_y, heading, text, tx, ty))
     heading_font, text_font = ImageFont.truetype(FONT_BOLD, 21), ImageFont.truetype(FONT, 17)
     text_height = lambda t: 26 + 21 * (t.count("\n") + 1)  # noqa: E731
-    above = max([0] + [text_height(t) - ((ly * H - box[1]) * SCALE) + 10 for _, ly, _, t, _, _ in labels])
-    below = max([0] + [((ly * H - box[1]) * SCALE) - radio.height + 16 for _, ly, _, _, _, _ in labels])
+    above = max([0] + [text_height(t) - ((ly * H - box[1]) * scale) + 10 for _, ly, _, t, _, _ in labels])
+    below = max([0] + [((ly * H - box[1]) * scale) - radio.height + 16 for _, ly, _, _, _, _ in labels])
     top = round(max(above, 20))
     size = (radio.width + 2 * COLUMN, round(top + radio.height + max(below, 20)))
     # Headings and ink (text, lines) as masks, coloured per variant below

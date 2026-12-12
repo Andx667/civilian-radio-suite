@@ -16,6 +16,7 @@ version, and start a fresh empty [Unreleased] section above it. -->
 ### Added
 
 * XTS 5000 - Add the XTS 5000 as an ACRE2 radio, with a radio window, channel and volume knobs, soft keys, a keypad and a battery (#15) by Andx
+* GM3689 - Add the GM3689 as an ACRE2 vehicle radio, with a radio window, a rack for vehicles and a radio station to place in Eden and Zeus (#17) by Andx
 
 ## [1.1.0] - 2026-12-11
 

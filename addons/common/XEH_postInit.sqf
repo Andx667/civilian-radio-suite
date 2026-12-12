@@ -1,5 +1,19 @@
 #include "script_component.hpp"
 
+if (isServer) then {
+    // ACRE2 sets a vehicle's racks up when a player gets in; nobody gets into a station, so it is
+    // set up here. acre_api_fnc_initVehicleRacks hands the setup to a player, so it waits for one
+    // (a dedicated server starts without).
+    [QGVAR(stationBase), "init", {
+        params ["_station"];
+        [{([] call CBA_fnc_players) isNotEqualTo []}, {
+            params ["_station"];
+            if (isNull _station) exitWith {};
+            [_station] call acre_api_fnc_initVehicleRacks;
+        }, [_station]] call CBA_fnc_waitUntilAndExecute;
+    }, true, [], true] call CBA_fnc_addClassEventHandler;
+};
+
 if (!hasInterface) exitWith {};
 
 // ACRE2's generic radio sounds, used for PTT, reception and knob clicks

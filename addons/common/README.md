@@ -1,6 +1,6 @@
 # crs_common
 
-The ACRE2 radio implementation shared by all CRS radios (Baofeng UV-5R, Yaesu VX-8, DP4601e, XTS 5000). A radio addon only adds its config, model and radio window picture. Copied from M3TR Radio Suite's `m3trs_common` and cut down: no vehicle racks, radio station, swappable or ground spike antennas, or replaced items; added the two bands.
+The ACRE2 radio implementation shared by all CRS radios (Baofeng UV-5R, Yaesu VX-8, DP4601e, XTS 5000, GM3689). A radio addon only adds its config, model and radio window picture. Copied from M3TR Radio Suite's `m3trs_common` and cut down: no swappable or ground spike antennas, or replaced items; added the two bands.
 
 ## How it works
 
@@ -51,7 +51,7 @@ Switching a radio on boots it with the same timing as ACRE2's AN/PRC-152: it wor
 
 ### Radio window
 
-`fnc_openGui` opens the radio's `crs_dialog` and sets the radio's menu pages (`GVAR(menuOrder)`: `GVAR(allMenuPages)` without GPS for radios without one); `fnc_renderGui` fills the LCD, turns the knobs and sets the tooltips; `fnc_onKnob` handles `channel`, `volume` and `power` clicks (left click up, right click down). `power` is a power key (the VX-8's, `IDC_POWER`): a left click switches the radio off, or on with the boot. M3TR's OFF / RX / RX-TX mode switch is gone: neither CRS radio has one. While the window is open, a PFH runs `renderGui` every 0.25 s (`LCD_REFRESH_INTERVAL`), so reception, transmission and battery show live; it removes itself when the window closes.
+`fnc_openGui` opens the radio's `crs_dialog` and sets the radio's menu pages (`GVAR(menuOrder)`: `GVAR(allMenuPages)` without GPS and BAT for radios without one); `fnc_renderGui` fills the LCD, turns the knobs and sets the tooltips; `fnc_onKnob` handles `channel`, `volume` and `power` clicks (left click up, right click down). `power` is a power key (the VX-8's, `IDC_POWER`): a left click switches the radio off, or on with the boot. M3TR's OFF / RX / RX-TX mode switch is gone: neither CRS radio has one. While the window is open, a PFH runs `renderGui` every 0.25 s (`LCD_REFRESH_INTERVAL`), so reception, transmission and battery show live; it removes itself when the window closes.
 
 **LCD.** The build takes the fixed reading baked into the texture off the window picture, and the dialog draws its own in Arma's `LCD14` (14-segment) font, laid out like the original's home screen. Controls with `crs_lcd = 1` are hidden while the radio is off. A control with an `crs_field` shows that field of the current menu page: text controls through `crs_format`, bars (`LcdBar`) as 0-1, segments (`crs_segment = n`) while the value is at least n. Controls without a field are the radio's fixed markings (`CH`, `BAT`, ...). `renderGui` collects the LCD controls once per window.
 
@@ -85,6 +85,15 @@ A battery button (`IDC_BATTERY`) calls `fnc_onBattery`; the dialog's `crs_batter
 - A radio's GPS has a fix if it has one (`crs_gpsBuiltIn = 1`, the VX-8 and the DP4601e: the real VX-8R takes the FGPS-2 add-on, treated as fitted). `fnc_getGpsPosition` returns the radio object's position ASL then (its carrier, or the radio on the ground), `[]` otherwise.
 - Its own position goes out with its transmissions: a receiving radio with a GPS shows the grid of the station last heard on LINK, like the VX-8's APRS position reports.
 
+### Racks and stations
+
+From M3TR Radio Suite (through ER-315 Radio), cut down to what the GM3689 needs.
+
+- A rack is a `CfgAcreComponents` class inheriting `crs_common_rackBase` and a `CfgVehicles` class of the same name inheriting `ACRE_BaseRack`, with `CRS_RADIO_IDS`. It sets `connectors[]` (`Antenna`, then `Radio` with `CONNECTOR_CRS_RACK`), `defaultComponents[]` (its antenna) and `crs_radios[]`, the radio classes it takes. The radio has a third connector of the same type. The connector type is our own number (104), so other mods' racks don't take the radio and ours takes nothing else.
+- `fnc_rackInitialize`: ACRE2's `initializeRack`, but with the rack's own antenna when the vehicle gives none (ACRE2 alone would attach none), and with `isRadioRemovable` always false: the radio in a CRS rack can't be taken out, whatever the vehicle's entry says. ACRE2 then offers neither mounting nor unmounting, so a rack needs its radio from the start (`mountedRadio`).
+- `fnc_rackMountRadio` connects rack and radio when the rack is set up, so the radio uses the rack's antenna. `fnc_rackMountableRadio` only lets in the radios in `crs_radios[]`.
+- Stations (`crs_common_stationBase`, a ThingX, from Western Radio Suite) are objects with an `AcreRacks` class: one rack, position `"external"` (usable from outside within ACRE2's 10 m), radio mounted. ACRE2 sets up a vehicle's racks only when a player gets in, so `XEH_postInit` sets up every station on the server with `acre_api_fnc_initVehicleRacks` (public), once a player is in the mission (it hands the setup to a player; a dedicated server starts without). ACRE2 adds its Racks menu to the class's ACE `ACE_MainActions` node, which `compat_ace` gives the stations.
+
 ### ACRE2 internals used
 
 ACRE2 has no public API for implementing radios; its own guide ("Creating New Radio") builds radios on these functions, all marked `Public: No`. This is a deliberate exception to the "public functions only" rule. Check them when updating ACRE2:
@@ -92,6 +101,7 @@ ACRE2 has no public API for implementing radios; its own guide ("Creating New Ra
 - `acre_sys_data_fnc_dataEvent`, `guiDataEvent`, `guiInteractEvent`, `getPresetData`, `registerRadioPreset`, `getScratchData`, `setScratchData`
 - `acre_sys_radio_fnc_canOpenRadio`, `radioExists`, `setRadioOpenState`, `canUnitTransmit`, `canUnitReceive`, `playRadioSound`, `getRadioObject`
 - `acre_sys_sounds_fnc_loadSound`, `playSound`; `acre_main_fnc_fastHashCreate`, `fastHashCopy`
+- `acre_sys_rack_fnc_initializeRack`, `getState`, `setState`, `attachComponent`, `getMountedRadio`; `acre_sys_components_fnc_attachComplexComponent`
 - Settings `acre_sys_core_defaultRadioVolume`, `fullDuplex`, `interference`
 
 The code is our own implementation of that interface. ACRE2 and this mod are both GPL-3.0; code adapted from ACRE2 keeps its original author in the function header.

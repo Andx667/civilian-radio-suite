@@ -1,5 +1,6 @@
 class CfgAcreComponents {
     class ACRE_BaseRadio;
+    class ACRE_BaseRack;
 
     // Intermediate class so Interfaces below can inherit ACRE_BaseRadio's fallback entries
     class GVAR(radioBase0): ACRE_BaseRadio {
@@ -84,6 +85,47 @@ class CfgAcreComponents {
             class CfgAcreInteractInterface {
                 openGui = QFUNC(openGui);
                 closeGui = QFUNC(closeGui);
+            };
+        };
+    };
+
+    // Base of every CRS vehicle rack (from M3TR Radio Suite). State, initialisation and antenna
+    // handling are ACRE2's own rack functions (as its VRC racks use them); mounting is ours. A rack
+    // inherits this and sets its name, connectors[] ({"Antenna", ...}, {"Radio",
+    // CONNECTOR_CRS_RACK}), default antenna and crs_radios[], the radio classes it takes.
+    // Its radio can't be taken out (rackInitialize).
+    class GVAR(rackBase0): ACRE_BaseRack {
+        class Interfaces;
+    };
+
+    class GVAR(rackBase): GVAR(rackBase0) {
+        crs_radios[] = {};
+
+        class InterfaceClasses {
+            CfgAcreDataInterface = "DefaultRackInterface";
+            CfgAcreInteractInterface = "DefaultRadioInterface";
+            CfgAcreTransmissionInterface = "DefaultRadioInterface";
+            CfgAcrePhysicalInterface = "DefaultRadioInterface";
+        };
+
+        class Interfaces: Interfaces {
+            class CfgAcreDataInterface {
+                getState = "acre_sys_rack_fnc_getState";
+                setState = "acre_sys_rack_fnc_setState";
+                handleComponentMessage = "acre_sys_data_fnc_noApiSystemFunction";
+
+                // ACRE2's initializeRack, with the rack's own defaultComponents[] (its antenna) when
+                // the vehicle's rack entry gives none
+                initializeComponent = QFUNC(rackInitialize);
+
+                attachComponent = "acre_sys_rack_fnc_attachComponent";
+                // ACRE2's system handler does the detaching; an empty entry skips the rack-specific
+                // call instead of logging a "not defined" warning on every unmount
+                detachComponent = "";
+                mountableRadio = QFUNC(rackMountableRadio);
+                mountRadio = QFUNC(rackMountRadio);
+                // Only when ACRE2's API removes the whole rack; nothing of ours to do
+                unmountRadio = "";
             };
         };
     };

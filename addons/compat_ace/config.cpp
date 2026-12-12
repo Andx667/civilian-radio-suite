@@ -6,7 +6,7 @@ class CfgPatches {
         author = AUTHOR;
         url = "https://github.com/Andx667/civilian-radio-suite";
         requiredVersion = REQUIRED_VERSION;
-        requiredAddons[] = {"crs_common", "ace_interact_menu"};
+        requiredAddons[] = {"crs_common", "ace_interact_menu", "ace_interaction"};
         // Battery swapping uses ACE3 interaction; without ACE3 this addon isn't loaded
         skipWhenMissingDependencies = 1;
         units[] = {};
@@ -16,3 +16,4 @@ class CfgPatches {
 };
 
 #include "CfgEventHandlers.hpp"
+#include "CfgVehicles.hpp"

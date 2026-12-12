@@ -1,6 +1,6 @@
 # Batteries
 
-Each radio comes with a full battery. With batteries enabled, the battery drains while the radio is switched on, and an empty radio switches off until its battery is swapped.
+Each handheld comes with a full battery. With batteries enabled, the battery drains while the radio is switched on, and an empty radio switches off until its battery is swapped.
 
 !!! info "Requirements"
     Batteries are off by default: enable them in the CBA settings. Batteries can be swapped in the radio window, or through the [ACE3](https://github.com/acemod/ACE3) interaction menu, which also lets you pick which battery.
@@ -12,7 +12,7 @@ Each radio comes with a full battery. With batteries enabled, the battery drains
 | DP4601e Battery | `crs_dp4601e_battery` | DP4601e | 18 hours |
 | XTS 5000 Battery | `crs_xts5000_battery` | XTS 5000 | 11 hours |
 
-Each radio only takes its own battery.
+Each radio only takes its own battery. The [GM3689](gm3689.md) has none: it is never carried.
 
 ## Settings
 
@@ -45,7 +45,7 @@ A radio left switched on boots again after its battery is put in or swapped. It 
 
 ### In the radio window
 
-All the radios carry the battery on the back, so the window doesn't show it. Click the strip under the keypad (the model label) to put in the fullest battery you carry; a battery already in the radio goes back to your inventory. This also works while the radio is off with an empty battery. The tooltip shows what a click does.
+All the handhelds carry the battery on the back, so the window doesn't show it. Click the strip under the keypad (the model label) to put in the fullest battery you carry; a battery already in the radio goes back to your inventory. This also works while the radio is off with an empty battery. The tooltip shows what a click does.
 
 ### With ACE3
 

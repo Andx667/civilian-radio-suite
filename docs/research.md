@@ -63,6 +63,21 @@ Model III, with the full keypad. Sources: Motorola's XTS 5000 spec sheets [R3-4-
 | Controls | 16-position channel knob, slanted on/off/volume knob, 2-position concentric switch, 3-position toggle switch, emergency button, side buttons; front: 3 soft keys, 3 navigation keys, 4 × 3 keypad; LCD with 4 lines of 12 characters | both | both knobs and the front keys |
 | Size, weight | 6.58 × 2.44 × 1.83 in (167 × 62 × 46 mm) and 12.5 oz (354 g) without battery; NiMH battery 9.53 oz (270 g) | sheet 2 | model scaled to 167 mm high; 624 g |
 
+## Motorola GM3689
+
+No manual or data sheet could be read for it; the values come from dealers' pages for the [GM3688](https://www.hi-radio.com/product/motorola-gm3688-mobile-two-way-radio-uhf-vhf-car-vehicle-walkie-talkie/) ([another](https://www.etmyradios.com/motorola-long-range-25w-mobile-radio-gm3688-product/)), its sister model with the same housing, and from the model.
+
+| Item | Real value | Source | Used |
+| --- | --- | --- | --- |
+| Bands (TX) | separate models: VHF 136–174 MHz, UHF 403–470 MHz | dealers | 136–174 and 400–470 MHz in one radio (see *Decisions*) |
+| Transmit power | 1–25 W; high-power versions 25–45 W | dealers | 25 W |
+| Channels | 64 (GM3688), 100 (GM3689) | dealers, *unverified* | 16 per band |
+| Receiver sensitivity | not found | | BF-888S values (see *Decisions*) |
+| Supply | 13.8 V DC from the vehicle, no battery | dealers | only in a vehicle rack or as a station |
+| Controls | on/off/volume knob, up/down key, P1 to P4, microphone with PTT on a coiled cord; three LEDs (red, yellow, green); 8-character display | model; display: dealers, *unverified* | knob and keys |
+| What P1 to P4 do from the factory | not found (programmable) | | MENU, BAND, LINK, HOME (see *Decisions*) |
+| Size, weight | 44 × 169 × 118 mm, 1.01 kg | dealers | model at that size; 1.01 kg |
+
 ## ACRE2 reference: Baofeng BF-888S
 
 From ACRE2's source (`addons/sys_bf888s`): 400–470 MHz, 5 W, 16 channels, receiver `sinadRating` −119, `sensitivityMin` −116, `sensitivityMax` −50, 22 cm UHF SMA antenna. Default preset: 400.00–400.15 MHz (0.01 MHz steps), CTCSS 69.3 Hz; presets `default2`… continue at 400.16 MHz.
@@ -79,5 +94,10 @@ From ACRE2's source (`addons/sys_bf888s`): 400–470 MHz, 5 W, 16 channels, rece
 - **XTS 5000 has both bands** (gameplay): the real radio comes as a VHF or a UHF model; like the DP4601e this one has both. The UHF R1 band covers the BF-888S channels as it is. One transmit power, 5 W.
 - **XTS 5000 receiver** (gameplay): it keeps the BF-888S's values like the other CRS radios, although its datasheet sensitivity (0.20–0.25 µV, about −121 to −119 dBm) is better.
 - **XTS 5000 soft keys**: on the real radio the display names what they do, depending on the programming; here they are MENU, BAND (standing in for zones) and LINK.
+- **GM3689 is never carried** (user decision): it has no battery, so it is only used in a vehicle rack or as a radio station, and can't be taken out of either.
+- **GM3689 has both bands** (gameplay): like the DP4601e, its UHF band reaches down to 400 MHz (the real one starts at 403 MHz) for the BF-888S channels. 25 W on both bands.
+- **GM3689 receiver** (gameplay): the BF-888S's values like the other CRS radios.
+- **GM3689 antenna**: ACRE2's 2.7 m vehicle whip, as on its own vehicle racks; its gain data covers 30–514 MHz, so both bands.
+- **GM3689 P1 to P4**: programmable on the real radio; here the display's bottom line names them: MENU, BAND (standing in for zones), LINK and HOME. The real display shows 8 characters; this one shows more, like the suite's other radios.
 - **UV-5R model labels**: the download reads "TELEXOM VX-6R" (a made-up brand); the in-game name is still Baofeng UV-5R.
 - **Name**: "Baofeng UV-5R" for the walkie-talkie model, which is modelled on it, like ACRE2's "Baofeng BF-888S".
