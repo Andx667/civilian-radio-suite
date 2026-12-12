@@ -12,6 +12,7 @@ All models come from Sketchfab and must be credited wherever the mod is publishe
 | Yaesu VX-8 | [Radio Yaesu VX-8](https://sketchfab.com/3d-models/radio-yaesu-vx-8-aff7fc139e114b96ab81834c1ad04670) | Origamix | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | DP4601e | [Walkie Talkie Radio Motorola DP4601e 3D model](https://sketchfab.com/3d-models/walkie-talkie-radio-motorola-dp4601e-3d-model-978afc922f974987bda03bed9e24cdc6) | Chernix | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | XTS 5000 | [Walkie Talkie XTS5000](https://sketchfab.com/3d-models/walkie-talkie-xts5000-9d0cff6aca644d5899b443f0d92d5888) | zombitt | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| GM3689 | [Motorola GM3689 VHF/UHF Radio](https://sketchfab.com/3d-models/motorola-gm3689-vhfuhf-radio-a4e40c7fa77046a2b8b0a85c4837443b) | Rodrigo Arantes (pepe83) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
 The UV-5R model is **non-commercial**: the mod may only be distributed for free.
 
@@ -19,9 +20,9 @@ The UV-5R model is **non-commercial**: the mod may only be distributed for free.
 
 ```text
 assets/
-  textures/   textures from the downloads, unchanged except the XTS 5000's (glTF baseColor, metallicRoughness,
+  textures/   textures from the downloads, unchanged except the XTS 5000's and the GM3689's (glTF baseColor, metallicRoughness,
               normal, emissive, specularf0), prefixed with the radio (uv5r_, vx8_, dp4601e_,
-              xts5000_)
+              xts5000_, gm3689_)
   entities/   one .blend per entity; materials link ../textures relatively, nothing is packed
 ```
 
@@ -43,6 +44,7 @@ Both folders are stored with Git LFS (`git lfs install` before cloning).
 | `vx8.blend` | Yaesu VX-8(R) with stub antenna | 17 | 10,726 | 0.061 × 0.030 × 0.142 (body 0.058 × 0.024 × 0.095) |
 | `dp4601e.blend` | DP4601e with battery, belt clip and antenna | 23 | 18,436 | 0.068 × 0.038 × 0.226 (body 0.061 × 0.027 × 0.130) |
 | `xts5000.blend` | XTS 5000 with battery and antenna | 12 (+ 5 markers) | 4,336 (+ 79) | 0.064 × 0.039 × 0.259 (body 0.062 × 0.039 × 0.167) |
+| `gm3689.blend` | GM3689 with microphone and cord | 9 (+ 1) | 13,671 (+ 1,586) | 0.185 × 0.128 × 0.223 (body 0.169 × 0.118 × 0.044) |
 | `vx8_battery.blend` | stand-in VX-8 battery pack | 4 | 116 | 0.056 × 0.011 × 0.066 |
 
 Both were imported through MCP for Blender's Sketchfab integration (glTF), turned so the front faces +Y, and scaled so the body matches the real radio's published size: UV-5R 58 × 110 × 32 mm (factor 0.826 on the import), VX-8 60 × 95 mm (factor 0.475). The downloads' proportions matched those figures within a few millimetres. FBX hierarchies and empties were removed; the meshes are unchanged.
@@ -115,6 +117,21 @@ For the `xts5000` addon. Imported the same way, turned 90° so the front faces +
 | `key_ptt`, `accessory_cover` | PTT on the left side, connector cover on the right |
 | `antenna` | whip antenna |
 | `display`, `key_soft`, `key_home`, `key_nav`, `keypad` | markers: copies of those bits of the housing's front, a hair in front of it, which give the radio window its LCD and key regions. The in-game model leaves them out. |
+
+### GM3689
+
+For the `gm3689` addon. Imported the same way and turned 180° so the front faces +Y. At 1 unit = 1 cm the housing is exactly the real radio's 169 × 44 × 118 mm, so it isn't scaled otherwise. One material, `gm3689` (baseColor, metallicRoughness, normal, emissive, 1024²). The Motorola name and logo were removed from the front, the speaker grille (a plain disc is left) and the microphone; the "GM3689" label stays. The emissive texture keeps the lit LCD and keys, but not the three LEDs. The pane over the LCD is gone: Arma would draw it opaque. The download is one merged mesh; its loose pieces were grouped into named parts:
+
+| Part | What it is |
+| --- | --- |
+| `body` | housing with front panel, speaker grille and microphone socket |
+| `display` | LCD, 1.6 mm behind the front panel (the window's display region) |
+| `knob_volume` | on/off/volume knob |
+| `key_up`, `key_down`, `key_p` | the up/down key cut in two, P1 to P4 (four loose parts) |
+| `led` | red, yellow and green LED |
+| `mic` | microphone with its PTT and cord sleeve, hanging beside the radio |
+| `cord` | the coiled cord, hanging 18 cm below the radio; only for the radio window |
+| `ground_cord` | our own, shorter cord for the in-game model, whose microphone lies beside it (`GM3689_PARTS` in `tools/build_models.py`); the radio window leaves it out |
 
 ## Docs pictures
 

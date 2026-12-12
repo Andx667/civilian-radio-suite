@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project name="crs">
+    <Package name="gm3689">
+        <Key ID="STR_crs_gm3689_DescriptionShort">
+            <English>Mobile radio for vehicles and radio stations</English>
+            <German>Mobilfunkgerät für Fahrzeuge und Funkstationen</German>
+        </Key>
+        <Key ID="STR_crs_gm3689_DisplayName">
+            <English>GM3689</English>
+            <German>GM3689</German>
+        </Key>
+        <Key ID="STR_crs_gm3689_Rack_DisplayName">
+            <English>GM3689 Rack</English>
+            <German>GM3689-Rack</German>
+        </Key>
+        <Key ID="STR_crs_gm3689_Station_DisplayName">
+            <English>GM3689 Radio Station</English>
+            <German>GM3689-Funkstation</German>
+        </Key>
+    </Package>
+</Project>

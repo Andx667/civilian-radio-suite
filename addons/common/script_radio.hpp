@@ -3,6 +3,14 @@
 // ACRE2 component connector types (CfgAcreComponents connectors[]), as ACRE2 numbers them
 #define CONNECTOR_SMA 6
 #define CONNECTOR_U_283 3
+#define CONNECTOR_BNC 2
+// Connector between a radio and its vehicle rack: our own type, so only CRS racks take it
+// (M3TR Radio Suite uses 100, Russian Radio Suite 101, ER-315 Radio 102, Western Radio Suite 103)
+#define CONNECTOR_CRS_RACK 104
+// Connector indexes: the rack's radio connector (connectors[] entry 1) and the radio's vehicle
+// connector (entry 2)
+#define RACK_CONNECTOR_RADIO 1
+#define RADIO_CONNECTOR_RACK 2
 
 // Every radio dialog uses the same IDD and IDCs, so one set of functions drives them all.
 

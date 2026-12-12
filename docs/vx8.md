@@ -17,7 +17,7 @@ In the radio window:
 | Small knob behind the antenna (VOL) | Volume up | Volume down |
 | Power key (right of the speaker) | Switch on or off | |
 | MENU | Open the menu (home screen); confirm a typed channel, frequency or tone, or switch an option (in the menu) | |
-| ▲ / ▼ | Next / previous channel of the band (home screen); next / previous menu page (in the menu) | |
+| ▲ / ▼ | Next / previous channel of the band (home screen); next / previous menu page (in the menu, without leaving it) | |
 | HM/RV | Delete the last typed digit; with nothing typed, back to the home screen | |
 | BAND | Switch between the VHF and the UHF band | |
 | APRS (bottom left) | Open the LINK page | |

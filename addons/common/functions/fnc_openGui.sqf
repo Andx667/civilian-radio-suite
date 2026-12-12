@@ -26,9 +26,12 @@ private _guiConfig = [_radioId] call FUNC(getRadioConfig);
 
 GVAR(currentRadioId) = _radioId;
 GVAR(currentGuiConfig) = _guiConfig;
-// The radio's menu pages: the GPS page only for radios with a GPS
-private _gps = getNumber (_guiConfig >> "crs_gpsBuiltIn") == 1;
-GVAR(menuOrder) = GVAR(allMenuPages) select {_x != "gps" || _gps};
+// The radio's menu pages: the GPS page only for radios with a GPS, the BAT page only for those
+// with a battery
+private _unused = [];
+if (getNumber (_guiConfig >> "crs_gpsBuiltIn") != 1) then {_unused pushBack "gps"};
+if (getText (_guiConfig >> "crs_battery") == "") then {_unused pushBack "battery"};
+GVAR(menuOrder) = GVAR(allMenuPages) - _unused;
 // Radios without number keys (DP4601e) can't type on CHAN, FREQ and TONE: those pages drop their hint
 GVAR(menuDigits) = (getArray (configFile >> getText (_guiConfig >> "crs_dialog") >> "crs_keyActions")) findIf {_x select 2 != ""} != -1;
 GVAR(menuPage) = "home";

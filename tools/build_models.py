@@ -45,6 +45,7 @@ TEXTURE_SETS = {
     "crs_vx8_contacts": ("vx8", "#(argb,8,8,3)color(0.8,0.6,0.2,1,CO)"),
     "crs_dp4601e": ("dp4601e", "dp4601e"),
     "crs_xts5000": ("xts5000", "xts5000"),
+    "crs_gm3689": ("gm3689", "gm3689"),
 }
 # Textures are at most this size (the 4096 sources would make the mod much bigger for detail
 # nobody sees on a radio)
@@ -129,6 +130,13 @@ DP4601E_PARTS = [["dp4601e", [0, 0, 0], 0]]
 XTS5000_OBJECTS = ("body", "battery", "top_cover", "channel_base", "volume_base", "knob_", "toggle", "key_ptt",
                    "accessory_cover", "antenna")
 XTS5000_PARTS = [["xts5000", [0, 0, 0], 0, list(XTS5000_OBJECTS)]]
+
+# GM3689: in the model (the station) the microphone lies beside the radio, with a cord of its own ("ground_cord")
+# that lies in front of it; the source's "cord" hangs 20 cm below the radio, for the radio window.
+GM3689_BODY = ["body", "display", "key_", "knob_", "led"]
+GM3689_PARTS = [["gm3689", [0, 0, 0], 0, GM3689_BODY],
+                ["gm3689", [-0.1496, 0.04, -0.086], [0, 90, -90], ["mic"]],
+                ["gm3689", [0, 0, 0], 0, ["ground_cord"]]]
 
 MODELS = {
     "uv5r": {
@@ -317,6 +325,42 @@ MODELS = {
         "recenter": True,
         # From behind: the pack is open towards the radio
         "icon_view": [0.5, -1, 0.6],
+    },
+    "gm3689": {
+        "component": "gm3689",
+        "materials": {"gm3689": "crs_gm3689"},
+        "mass": 1.01,
+        "parts": GM3689_PARTS,
+        # About 6k faces in LOD 1 (6.9k with the cord)
+        "lods": [[1, 1.0], [2, 0.4], [4, 0.15], [8, 0.08]],
+        # Boxes around the radio and the microphone beside it, without the cord
+        "hull": [[[-0.0845, -0.059, 0.0], [0.0845, 0.0595, 0.044]],
+                 [[-0.1366, -0.0041, 0.0], [-0.0904, 0.0843, 0.0197]]],
+        "icon_view": [-0.25, 1, 1.1],
+        "gui": {
+            "parts": [["gm3689", [0, 0, 0], 0, [*GM3689_BODY, "mic", "cord"]]],
+            # Everything is on the front; a little from above
+            "view": [0, 1, 0.12],
+            # Wide picture: the radio with its microphone beside it
+            "size": [2048, 1024],
+            "light": [0.2, 1, 0.8],
+            "knobs": {
+                # On/off/volume knob on the front, all the way down is off (crs_volumeIsPower)
+                "volume": {"objects": ["knob_volume"], "angles": VOLUME_ANGLES, "axis": [0, 1, 0]},
+                # The cord as an overlay that doesn't count for the framing and runs out of the
+                # bottom of the window, like the handhelds' whips at the top
+                "cord_overlay": {"objects": ["cord"], "offsets": [[0, 0, 0]], "hidden": True,
+                                 "frame": False, "clip": True, "frame_size": [1024, 512]},
+            },
+            "keys": {
+                "key_up": [["up"]],
+                "key_down": [["down"]],
+                "key_p": [["p1", "p2", "p3", "p4"]],
+            },
+            "buttons": {"display": ["display"]},
+            # The baked reading ("CH-27")
+            "display_fill": True,
+        },
     },
     "uv5r_battery": {
         "component": "uv5r",
