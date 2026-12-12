@@ -69,7 +69,7 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
         class LcdBattery2: LcdBattery1 {LCD_POS(0.835,0.06,0.035,0.1); crs_segment = 2;};
         class LcdBattery3: LcdBattery1 {LCD_POS(0.88,0.06,0.035,0.1); crs_segment = 3;};
         class LcdBattery4: LcdBattery1 {LCD_POS(0.925,0.06,0.035,0.1); crs_segment = 4;};
-        class LcdChannel: EGVAR(common,LcdText) {LCD_POS(0.04,0.27,0.14,0.2); crs_field = "channel2";};
+        class LcdChannel: EGVAR(common,LcdText) {LCD_POS(0.04,0.27,0.26,0.2); crs_field = "channel2";};
         class LcdFrequency: EGVAR(common,LcdText) {LCD_POS(0.2,0.22,0.76,0.34); style = 1; crs_field = "frequency";};
         class LcdName: EGVAR(common,LcdText) {LCD_POS(0.04,0.58,0.92,0.18); crs_field = "channelName";};
         class LcdSoft1: EGVAR(common,LcdText) {LCD_POS(0.04,0.81,0.26,0.15); style = 2; text = "MENU";};
