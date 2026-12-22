@@ -27,4 +27,4 @@ if (isNil "_charge" || {_charge < 0}) exitWith {};
 
 private _battery = ([_radioId, "getState", "battery"] call acre_sys_data_fnc_dataEvent) select 0;
 _charge = (_charge - _extra / ([_radioId] call FUNC(getBatteryLife))) max 0;
-[_radioId, "setState", ["battery", [_battery, _charge, CBA_missionTime]]] call acre_sys_data_fnc_dataEvent;
+[_radioId, "setStateCritical", ["battery", [_battery, _charge, CBA_missionTime]]] call acre_sys_data_fnc_dataEvent;

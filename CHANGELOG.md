@@ -13,6 +13,10 @@ version, and start a fresh empty [Unreleased] section above it. -->
 
 ## [Unreleased]
 
+### Fixed
+
+* Common - Fix batteries in multiplayer: other players hear a radio right after a battery swap instead of up to 5 s later, the battery button works under Zeus remote control, and the power tooltip of an empty radio shows the switch's position by Andx
+
 ## [1.2.0] - 2026-12-12
 
 ### Changed
