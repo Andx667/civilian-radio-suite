@@ -106,11 +106,11 @@ if (!isNull _batteryButton) then {
     if !(GVAR(batteryAnimating)) then {
         (_display displayCtrl IDC_BATTERY_PICTURE) ctrlShow (_charge >= 0);
     };
-    private _clickable = GVAR(batteries) && {_radioId in ([player] call FUNC(getCarriedRadios))};
+    private _clickable = GVAR(batteries) && {_radioId in ([acre_player] call FUNC(getCarriedRadios))};
     _batteryButton ctrlShow _clickable;
     if (!_clickable) exitWith {};
     private _battery = getText (([_radioId] call FUNC(getRadioConfig)) >> "crs_battery");
-    private _counts = ((magazinesAmmo player) select {(_x select 0) == _battery}) apply {_x select 1};
+    private _counts = ((magazinesAmmo acre_player) select {(_x select 0) == _battery}) apply {_x select 1};
     private _slot = getText (configFile >> getText (GVAR(currentGuiConfig) >> "crs_dialog") >> "crs_batteryButton") == "slot";
     _batteryButton ctrlSetTooltip (switch (true) do {
         case (_slot && {_charge >= 0}): {format [LLSTRING(RemoveBattery), floor (_charge * 100), "%"]};
@@ -119,4 +119,4 @@ if (!isNull _batteryButton) then {
         default {format [LLSTRING(InsertBattery), selectMax _counts, "%"]};
     });
 };
-(_display displayCtrl IDC_POWER) ctrlSetTooltip format ["%1: %2", LLSTRING(Power), [LLSTRING(Off), LLSTRING(On)] select _on];
+(_display displayCtrl IDC_POWER) ctrlSetTooltip format ["%1: %2", LLSTRING(Power), [LLSTRING(Off), LLSTRING(On)] select (([_radioId, "getState", "radioOn"] call acre_sys_data_fnc_dataEvent) > 0)];
