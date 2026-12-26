@@ -25,7 +25,7 @@
 params ["_action", "_digit"];
 
 GVAR(menuMessage) = "";
-if (_action != "" && {_digit != ""} && {GVAR(menuInput) == ""}) then {_digit = ""};
+if (_action != "" && _digit != "" && GVAR(menuInput) == "") then {_digit = ""};
 if (_action == "menu") then {_action = ["enter", "next"] select (GVAR(menuPage) == "home")};
 if (_action == "band") exitWith {["key", "enter"] call FUNC(menuBand)};
 if (["key", _action, _digit] call (GVAR(menuPages) get GVAR(menuPage))) exitWith {};
