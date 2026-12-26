@@ -29,7 +29,7 @@ params ["_radioId", "_radioData", "_index", "_channel"];
 if (isNil "_channel") exitWith {nil};
 private _frequency = ((_radioData getVariable ["frequencies", []]) select {_x select 0 == _index}) param [0, [0, 0]] select 1;
 private _tone = ((_radioData getVariable ["tones", []]) select {_x select 0 == _index}) param [0, [0, -1]] select 1;
-if (_frequency <= 0 && {_tone < 0}) exitWith {_channel};
+if (_frequency <= 0 && _tone < 0) exitWith {_channel};
 
 private _cache = [_radioId, "changedChannels"] call acre_sys_data_fnc_getScratchData;
 if (isNil "_cache") then {

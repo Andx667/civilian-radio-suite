@@ -132,7 +132,7 @@ class GVAR(RadioDialog): EGVAR(common,RadioDialog) {
             y = QUOTE(BOX_Y + (GUI_KEYPAD_Y + GUI_KEYPAD_H) * BOX_H);
             w = QUOTE(GUI_BATTERY_W * BOX_W);
             h = QUOTE((GUI_BATTERY_Y + GUI_BATTERY_H - GUI_KEYPAD_Y - GUI_KEYPAD_H) * BOX_H);
-            onMouseButtonUp = QUOTE(_this call EFUNC(common,onBattery));
+            onMouseButtonUp = QUOTE(call EFUNC(common,onBattery));
         };
         class ChannelKnob: EGVAR(common,Knob) {
             idc = IDC_CHANNEL;
